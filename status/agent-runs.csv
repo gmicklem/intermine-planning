@@ -249,3 +249,4 @@ started_utc,ended_utc,beads_id,agent_label,model,input_tokens,cache_read_tokens,
 2026-11-20T18:06:30+00:00,2026-11-20T18:06:30+00:00,im-9n4.61,"PubMed id cell links to PubMed (im-tables, demo front end)",opus,0,0,0,0,success,[tokens: 166763 total from the task notification] im-tables gate PASS; CI 44789275652 green; demo front end serves it; 17 min
 2026-11-23T21:42:34.409Z,2026-11-23T21:45:08.482Z,im-ct0,embargoed item,opus-5.5,14,455660,94035,19684,done,
 2026-11-30T14:22:39.334Z,2026-11-30T15:09:48.060Z,im-ct0,embargoed item,opus,614,108309333,600145,222424,done,
+2026-11-30T15:11:41.847Z,2026-11-30T15:46:49.995Z,im-ct0,embargoed item,opus,226,22739205,289701,137391,done,

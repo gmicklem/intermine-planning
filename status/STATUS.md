@@ -1,6 +1,6 @@
-# STATUS 2026-11-30 17:19 UTC
+# STATUS 2026-11-30 18:00 UTC
 
-Generated 2026-11-30 17:19 UTC / 2026-11-30 17:19 GMT. Sprint dashboard for the InterMine and BlueGenes maintenance effort.
+Generated 2026-11-30 18:00 UTC / 2026-11-30 18:00 GMT. Sprint dashboard for the InterMine and BlueGenes maintenance effort.
 
 Times are UTC. Agent state: running = unfinished and written to in the last 10 min; stalled = unfinished and silent for 10 min or more; finished = last message ended its turn (no tool call pending).
 
@@ -125,7 +125,7 @@ No open child issues.
 
 | Agent | Model | State | Started | Last | In | Cache | Out |
 |---|---|---|---|---|---|---|---|
-| main session | fable-5-2 | running | 11-24 22:09 | 17:19 | 132 | 8.08M | 45.5k |
+| main session | fable-5-2 | running | 11-24 22:09 | 17:50 | 172 | 11.64M | 60.8k |
 | Read-only survey of the InterMine Java back… | opus-5-5 | finished | 11-15 00:18 | 11-15 00:20 | 42 | 1.05M | 9.0k |
 | Read-only survey of BlueGenes, the ClojureS… | opus-5-5 | finished | 11-15 00:18 | 11-15 00:20 | 22 | 347.5k | 8.3k |
 | Read-only survey of four repos under /Users… | opus-5-5 | finished | 11-15 00:18 | 11-15 00:21 | 26 | 863.6k | 7.5k |
@@ -389,13 +389,13 @@ No open child issues.
 | Embargoed item | opus-5-5 | finished | 14:33 | 14:37 | 70 | 1.98M | 22.3k |
 | Embargoed item | opus-4-8 | finished | 15:11 | 15:46 | 226 | 23.03M | 137.4k |
 
-Note: 1448 non-agent .output file(s) skipped (empty or plain-text task output)
+Note: 1447 non-agent .output file(s) skipped (empty or plain-text task output)
 
 ## Totals by model
 
 | Scope | Model | Msgs | In | Cache rd | Cache wr | Out |
 |---|---|---|---|---|---|---|
-| main | fable-5-2 | 55 | 132 | 7.50M | 581.8k | 45.5k |
+| main | fable-5-2 | 70 | 172 | 11.03M | 603.6k | 60.8k |
 | subagents | fable-5-1 | 1 | 4 | 712.4k | 3.9k | 428 |
 | subagents | fable-5-2 | 11 | 26 | 2.54M | 793.9k | 21.0k |
 | subagents | haiku-5-5 | 3 | 6 | 3.5k | 19.0k | 1.6k |
@@ -452,7 +452,7 @@ Tokens are de-duplicated per API message (streamed records share one message id)
 | imcljs | 1 | maint/im-7os.3-imcljs-deps-edn | 11-15 02:46 (15d) | - \| deps: bump clj-http 3.10.0 to 3.13.0 [i… |
 | im-tables-3 | 2 (im-9n4.61-pubmed-…) | maint-2026 | 11-23 21:58 (6d) | ahead 51 vs dev \| Merge maint/im-jqz.69-esyn-removal: rem… |
 | im-tables-3 | 2 (im-9n4.61-pubmed-…) | maint/im-7os.3-im-tables-deps-edn | 11-15 12:05 (15d) | - \| test: lein kaocha honours IM_TABLES_SER… |
-| im-tables-3 | 2 (im-9n4.61-pubmed-…) | maint/im-9n4.61-pubmed-link | 11-20 17:53 (9d) | - \| [im-9n4.61] A Publication.pubMedId cell… |
+| im-tables-3 | 2 (im-9n4.61-pubmed-…) | maint/im-9n4.61-pubmed-link | 11-20 17:53 (10d) | - \| [im-9n4.61] A Publication.pubMedId cell… |
 | bluegenes-tool-store | 1 | maint-2026 | 11-17 18:48 (12d) | ahead 22 vs master \| Merge maint/im-8dd.11-ci: GitHub Action… |
 | bluegenes-tool-store | 1 | maint/im-7os.3-tool-store-deps-edn | 11-15 02:33 (15d) | - \| deps: remove unused ring/ring-defaults … |
 | bluegenes-tool-store | 1 | maint/im-7os.6-tool-store-fixes | 11-15 09:48 (15d) | - \| deps: bump commons-compress 1.19 -> 1.2… |
@@ -463,6 +463,7 @@ WT = number of git worktrees (extra ones named). Branches shown: maint-2026 and 
 
 | Start | Bead | Agent | Model | In | Cache | Out | Outcome | Notes |
 |---|---|---|---|---|---|---|---|---|
+| 15:11 | im-ct0 | Embargoed item | opus | 226 | 23.03M | 137.4k | done |  |
 | 14:22 | im-ct0 | Embargoed item | opus | 614 | 108.91M | 222.4k | done |  |
 | 11-23 21:42 | im-ct0 | Embargoed item | opus-5.5 | 14 | 549.7k | 19.7k | done |  |
 | 11-20 18:06 | im-9n4.61 | PubMed id cell links to Pub… | opus | 0 | 0 | 0 | success | [tokens: 166763 total from the task not… |
@@ -482,6 +483,5 @@ WT = number of git worktrees (extra ones named). Branches shown: maint-2026 and 
 | 11-20 02:50 | im-ct0 | Embargoed item | opus | 0 | 0 | 0 | success |  |
 | 11-20 02:25 | im-ct0 | Embargoed item | opus | 0 | 0 | 0 | success |  |
 | 11-20 00:12 | im-ct0 | Embargoed item | opus | 0 | 0 | 0 | success |  |
-| 11-20 00:06 | im-ct0 | Embargoed item | opus | 0 | 0 | 0 | success |  |
 
-Showing the 20 most recent of 249 runs.
+Showing the 20 most recent of 250 runs.
