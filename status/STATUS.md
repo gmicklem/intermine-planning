@@ -1,6 +1,6 @@
-# STATUS 2026-11-30 23:00 UTC
+# STATUS 2026-12-01 00:00 UTC
 
-Generated 2026-11-30 23:00 UTC / 2026-11-30 23:00 GMT. Sprint dashboard for the InterMine and BlueGenes maintenance effort.
+Generated 2026-12-01 00:00 UTC / 2026-12-01 00:00 GMT. Sprint dashboard for the InterMine and BlueGenes maintenance effort.
 
 Times are UTC. Agent state: running = unfinished and written to in the last 10 min; stalled = unfinished and silent for 10 min or more; finished = last message ended its turn (no tool call pending).
 
@@ -125,7 +125,7 @@ No open child issues.
 
 | Agent | Model | State | Started | Last | In | Cache | Out |
 |---|---|---|---|---|---|---|---|
-| main session | fable-5-2 | running | 11-24 22:09 | 22:59 | 202 | 14.44M | 75.7k |
+| main session | fable-5-2 | running | 11-24 22:09 | 11-30 23:59 | 208 | 14.57M | 76.2k |
 | Read-only survey of the InterMine Java back… | opus-5-5 | finished | 11-15 00:18 | 11-15 00:20 | 42 | 1.05M | 9.0k |
 | Read-only survey of BlueGenes, the ClojureS… | opus-5-5 | finished | 11-15 00:18 | 11-15 00:20 | 22 | 347.5k | 8.3k |
 | Read-only survey of four repos under /Users… | opus-5-5 | finished | 11-15 00:18 | 11-15 00:21 | 26 | 863.6k | 7.5k |
@@ -203,7 +203,7 @@ No open child issues.
 | You are a worker in the InterMine maintenan… | sonnet-5-5 | finished | 11-15 22:56 | 11-15 23:12 | 140 | 6.50M | 39.4k |
 | You are a worker in the InterMine maintenan… | sonnet-5-5 | finished | 11-15 23:14 | 11-15 23:23 | 38 | 964.4k | 12.3k |
 | You are a worker in the InterMine/BlueGenes… | sonnet-5-5 | finished | 11-15 23:17 | 11-16 04:23 | 94 | 3.66M | 19.3k |
-| You are a worker in the InterMine maintenan… | sonnet-5-5 | stalled 14d | 11-15 23:24 | 11-15 23:47 | 30 | 1.11M | 13.5k |
+| You are a worker in the InterMine maintenan… | sonnet-5-5 | stalled 15d | 11-15 23:24 | 11-15 23:47 | 30 | 1.11M | 13.5k |
 | You are a worker in the InterMine maintenan… | sonnet-5-5 | finished | 11-15 23:48 | 11-16 00:01 | 62 | 1.95M | 13.6k |
 | You are a worker in the InterMine/BlueGenes… | opus-5-5 | finished | 11-15 23:51 | 11-16 01:23 | 248 | 19.84M | 66.2k |
 | You are a worker in the InterMine maintenan… | sonnet-5-5 | finished | 11-16 00:03 | 11-16 00:14 | 88 | 3.14M | 23.5k |
@@ -385,23 +385,23 @@ No open child issues.
 | You are a worker in the InterMine maintenan… | opus-5-5 | finished | 11-20 15:11 | 11-20 15:59 | 288 | 23.87M | 73.1k |
 | You are a worker on the InterMine/BlueGenes… | opus-5-5 | finished | 11-20 17:46 | 11-20 18:20 | 194 | 10.27M | 35.7k |
 | Embargoed item | fable-5-2 | finished | 11-23 21:42 | 11-23 21:45 | 14 | 549.7k | 19.7k |
-| Embargoed item | opus-5-5 | finished | 14:22 | 15:09 | 614 | 108.91M | 222.4k |
-| Embargoed item | opus-5-5 | finished | 14:33 | 14:37 | 70 | 1.98M | 22.3k |
-| Embargoed item | opus-4-8 | finished | 15:11 | 15:46 | 226 | 23.03M | 137.4k |
-| Embargoed item | opus-5-5 | running | 22:54 | 23:00 | 88 | 5.64M | 30.4k |
+| Embargoed item | opus-5-5 | finished | 11-30 14:22 | 11-30 15:09 | 614 | 108.91M | 222.4k |
+| Embargoed item | opus-5-5 | finished | 11-30 14:33 | 11-30 14:37 | 70 | 1.98M | 22.3k |
+| Embargoed item | opus-4-8 | finished | 11-30 15:11 | 11-30 15:46 | 226 | 23.03M | 137.4k |
+| Embargoed item | opus-5-5 | running | 11-30 22:54 | 11-30 23:59 | 468 | 62.25M | 155.2k |
 
-Note: 1450 non-agent .output file(s) skipped (empty or plain-text task output)
+Note: 1461 non-agent .output file(s) skipped (empty or plain-text task output)
 
 ## Totals by model
 
 | Scope | Model | Msgs | In | Cache rd | Cache wr | Out |
 |---|---|---|---|---|---|---|
-| main | fable-5-2 | 81 | 202 | 13.59M | 848.3k | 75.7k |
+| main | fable-5-2 | 83 | 208 | 13.68M | 886.6k | 76.2k |
 | subagents | fable-5-1 | 1 | 4 | 712.4k | 3.9k | 428 |
 | subagents | fable-5-2 | 11 | 26 | 2.54M | 793.9k | 21.0k |
 | subagents | haiku-5-5 | 3 | 6 | 3.5k | 19.0k | 1.6k |
-| subagents | opus-4-8 | 113 | 226 | 22.74M | 289.7k | 137.4k |
-| subagents | opus-5-5 | 8952 | 18.2k | 1.93B | 43.24M | 6.48M |
+| subagents | opus-4-8 | 222 | 444 | 58.96M | 652.0k | 204.9k |
+| subagents | opus-5-5 | 9032 | 18.4k | 1.95B | 43.79M | 6.54M |
 | subagents | sonnet-5-5 | 12026 | 24.4k | 1.56B | 52.96M | 7.73M |
 
 Tokens are de-duplicated per API message (streamed records share one message id).
@@ -464,8 +464,8 @@ WT = number of git worktrees (extra ones named). Branches shown: maint-2026 and 
 
 | Start | Bead | Agent | Model | In | Cache | Out | Outcome | Notes |
 |---|---|---|---|---|---|---|---|---|
-| 15:11 | im-ct0 | Embargoed item | opus | 226 | 23.03M | 137.4k | done |  |
-| 14:22 | im-ct0 | Embargoed item | opus | 614 | 108.91M | 222.4k | done |  |
+| 11-30 15:11 | im-ct0 | Embargoed item | opus | 226 | 23.03M | 137.4k | done |  |
+| 11-30 14:22 | im-ct0 | Embargoed item | opus | 614 | 108.91M | 222.4k | done |  |
 | 11-23 21:42 | im-ct0 | Embargoed item | opus-5.5 | 14 | 549.7k | 19.7k | done |  |
 | 11-20 18:06 | im-9n4.61 | PubMed id cell links to Pub… | opus | 0 | 0 | 0 | success | [tokens: 166763 total from the task not… |
 | 11-20 15:46 | im-9n4.59 | Ensembl and GWAS panel by c… | opus | 0 | 0 | 0 | success | [tokens: 451420 total from the task not… |
