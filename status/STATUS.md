@@ -1,6 +1,6 @@
-# STATUS 2026-12-02 00:28 UTC
+# STATUS 2026-12-02 03:40 UTC
 
-Generated 2026-12-02 00:28 UTC / 2026-12-02 00:28 GMT. Sprint dashboard for the InterMine and BlueGenes maintenance effort.
+Generated 2026-12-02 03:40 UTC / 2026-12-02 03:40 GMT. Sprint dashboard for the InterMine and BlueGenes maintenance effort.
 
 Times are UTC. Agent state: running = unfinished and written to in the last 10 min; stalled = unfinished and silent for 10 min or more; finished = last message ended its turn (no tool call pending).
 
@@ -431,7 +431,7 @@ Tokens are de-duplicated per API message (streamed records share one message id)
 | intermine | 19 ((withheld), im-89g.12-511-tes…, im-9n4.56-rebuild…...) | maint/im-ee7.3-gradle-814-flip | 11-15 13:27 (16d) | - \| build(plugin): addStrutsConfig no longe… |
 | intermine | 19 ((withheld), im-89g.12-511-tes…, im-9n4.56-rebuild…...) | maint/im-ee7.3-plugin-gradle8 | 11-15 11:34 (16d) | - \| merge: maint-2026 (ROOTS+TESTRES batch)… |
 | intermine | 19 ((withheld), im-89g.12-511-tes…, im-9n4.56-rebuild…...) | maint/im-ee7.3-roots-testres | 11-15 11:09 (16d) | - \| build: version catalog gradle/libs.vers… |
-| intermine | 19 ((withheld), im-89g.12-511-tes…, im-9n4.56-rebuild…...) | maint/im-jqz.1-jdbc-jackson | 11-15 03:31 (16d) | - \| deps: drop duplicate commons-math3 3.0 … |
+| intermine | 19 ((withheld), im-89g.12-511-tes…, im-9n4.56-rebuild…...) | maint/im-jqz.1-jdbc-jackson | 11-15 03:31 (17d) | - \| deps: drop duplicate commons-math3 3.0 … |
 | intermine | 19 ((withheld), im-89g.12-511-tes…, im-9n4.56-rebuild…...) | maint/im-jqz.7-weak-deps | 11-15 05:51 (16d) | - \| deps: remove orphan vendored bobo-brows… |
 | intermine | 19 ((withheld), im-89g.12-511-tes…, im-9n4.56-rebuild…...) | maint/im-jqz.8-flaky-tests | 11-15 07:24 (16d) | - \| integrate: make DataTracker.clear() saf… |
 | intermine | 19 ((withheld), im-89g.12-511-tes…, im-9n4.56-rebuild…...) | maint/im-rkn.3-baseline | 06-12 11:01 (172d) | - \| Merge pull request #2460 from intermine… |
@@ -442,7 +442,7 @@ Tokens are de-duplicated per API message (streamed records share one message id)
 | bluegenes | 4 (im-9n4.61-pubmed-…, im-7os.62-reagent…, im-7os.63-reagent…) | maint/im-7os.10-npm-advisories | 11-15 11:58 (16d) | - \| deps: override qs to 6.17.1 (same major… |
 | bluegenes | 4 (im-9n4.61-pubmed-…, im-7os.62-reagent…, im-7os.63-reagent…) | maint/im-7os.18-sibling-deps | 11-15 12:49 (16d) | - \| docs: how the sibling libraries are pin… |
 | bluegenes | 4 (im-9n4.61-pubmed-…, im-7os.62-reagent…, im-7os.63-reagent…) | maint/im-7os.4-cdn-sri | 11-15 11:48 (16d) | - \| script: cdn-sri.sh prints SRI hashes fo… |
-| bluegenes | 4 (im-9n4.61-pubmed-…, im-7os.62-reagent…, im-7os.63-reagent…) | maint/im-7os.5-removals | 11-15 02:59 (16d) | - \| npm: remove unused clipboardy [im-7os.5] |
+| bluegenes | 4 (im-9n4.61-pubmed-…, im-7os.62-reagent…, im-7os.63-reagent…) | maint/im-7os.5-removals | 11-15 02:59 (17d) | - \| npm: remove unused clipboardy [im-7os.5] |
 | bluegenes | 4 (im-9n4.61-pubmed-…, im-7os.62-reagent…, im-7os.63-reagent…) | maint/im-7os.62-reagent-pr690 | 11-17 18:15 (14d) | - \| renovate: use the shared gmicklem prese… |
 | bluegenes | 4 (im-9n4.61-pubmed-…, im-7os.62-reagent…, im-7os.63-reagent…) | maint/im-7os.63-reagent-snap2 | 11-16 18:40 (15d) | - \| Merge maint/im-89g.30-changelog: CHANGE… |
 | bluegenes | 4 (im-9n4.61-pubmed-…, im-7os.62-reagent…, im-7os.63-reagent…) | maint/im-89g.5-ci-actions | 11-15 09:55 (16d) | - \| ci: bump GitHub Actions to current majo… |
@@ -450,12 +450,12 @@ Tokens are de-duplicated per API message (streamed records share one message id)
 | bluegenes | 4 (im-9n4.61-pubmed-…, im-7os.62-reagent…, im-7os.63-reagent…) | maint/im-9n4.61-pubmed-link-pin | 11-20 18:04 (11d) | - \| [im-9n4.61] im-tables b70e43c: a PubMed… |
 | bluegenes | 4 (im-9n4.61-pubmed-…, im-7os.62-reagent…, im-7os.63-reagent…) | maint/im-rkn.4-baseline | 01-26 21:58 (674d) | - \| dynamic favicon slows down dx |
 | imcljs | 1 | maint-2026 | 11-17 18:48 (14d) | ahead 15 vs dev \| Merge maint/im-8dd.11-ci: GitHub Action… |
-| imcljs | 1 | maint/im-7os.3-imcljs-deps-edn | 11-15 02:46 (16d) | - \| deps: bump clj-http 3.10.0 to 3.13.0 [i… |
+| imcljs | 1 | maint/im-7os.3-imcljs-deps-edn | 11-15 02:46 (17d) | - \| deps: bump clj-http 3.10.0 to 3.13.0 [i… |
 | im-tables-3 | 2 (im-9n4.61-pubmed-…) | maint-2026 | 11-23 21:58 (8d) | ahead 51 vs dev \| Merge maint/im-jqz.69-esyn-removal: rem… |
 | im-tables-3 | 2 (im-9n4.61-pubmed-…) | maint/im-7os.3-im-tables-deps-edn | 11-15 12:05 (16d) | - \| test: lein kaocha honours IM_TABLES_SER… |
 | im-tables-3 | 2 (im-9n4.61-pubmed-…) | maint/im-9n4.61-pubmed-link | 11-20 17:53 (11d) | - \| [im-9n4.61] A Publication.pubMedId cell… |
 | bluegenes-tool-store | 1 | maint-2026 | 11-17 18:48 (14d) | ahead 22 vs master \| Merge maint/im-8dd.11-ci: GitHub Action… |
-| bluegenes-tool-store | 1 | maint/im-7os.3-tool-store-deps-edn | 11-15 02:33 (16d) | - \| deps: remove unused ring/ring-defaults … |
+| bluegenes-tool-store | 1 | maint/im-7os.3-tool-store-deps-edn | 11-15 02:33 (17d) | - \| deps: remove unused ring/ring-defaults … |
 | bluegenes-tool-store | 1 | maint/im-7os.6-tool-store-fixes | 11-15 09:48 (16d) | - \| deps: bump commons-compress 1.19 -> 1.2… |
 
 WT = number of git worktrees (extra ones named). Branches shown: maint-2026 and maint/*.
