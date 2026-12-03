@@ -1,6 +1,6 @@
-# STATUS 2026-12-03 08:04 UTC
+# STATUS 2026-12-03 09:36 UTC
 
-Generated 2026-12-03 08:04 UTC / 2026-12-03 08:04 GMT. Sprint dashboard for the InterMine and BlueGenes maintenance effort.
+Generated 2026-12-03 09:36 UTC / 2026-12-03 09:36 GMT. Sprint dashboard for the InterMine and BlueGenes maintenance effort.
 
 Times are UTC. Agent state: running = unfinished and written to in the last 10 min; stalled = unfinished and silent for 10 min or more; finished = last message ended its turn (no tool call pending).
 
@@ -125,7 +125,7 @@ No open child issues.
 
 | Agent | Model | State | Started | Last | In | Cache | Out |
 |---|---|---|---|---|---|---|---|
-| main session | fable-5-2 | idle | 11-24 22:09 | 07:05 | 324 | 20.17M | 110.6k |
+| main session | fable-5-2 | idle | 11-24 22:09 | 08:09 | 324 | 20.17M | 110.6k |
 | Read-only survey of the InterMine Java back… | opus-5-5 | finished | 11-15 00:18 | 11-15 00:20 | 42 | 1.05M | 9.0k |
 | Read-only survey of BlueGenes, the ClojureS… | opus-5-5 | finished | 11-15 00:18 | 11-15 00:20 | 22 | 347.5k | 8.3k |
 | Read-only survey of four repos under /Users… | opus-5-5 | finished | 11-15 00:18 | 11-15 00:21 | 26 | 863.6k | 7.5k |
@@ -422,7 +422,7 @@ Tokens are de-duplicated per API message (streamed records share one message id)
 | intermine | 19 ((withheld), im-89g.12-511-tes…, im-9n4.56-rebuild…...) | maint/im-9n4.46-converter-fixes | 11-18 21:43 (14d) | - \| [im-9n4.46] psi: IntAct DataSet licence… |
 | intermine | 19 ((withheld), im-89g.12-511-tes…, im-9n4.56-rebuild…...) | maint/im-9n4.56-rebuild-fixes | 11-20 10:04 (12d) | - \| [im-9n4.54] interpro and go-annotation … |
 | intermine | 19 ((withheld), im-89g.12-511-tes…, im-9n4.56-rebuild…...) | maint/im-ee7.1-gradle-6 | 11-15 03:57 (18d) | - \| build: default to Gradle 6.9.4 and veri… |
-| intermine | 19 ((withheld), im-89g.12-511-tes…, im-9n4.56-rebuild…...) | maint/im-ee7.2-batch-bio | 11-15 09:32 (17d) | - \| build(bio): fold copyMineProperties int… |
+| intermine | 19 ((withheld), im-89g.12-511-tes…, im-9n4.56-rebuild…...) | maint/im-ee7.2-batch-bio | 11-15 09:32 (18d) | - \| build(bio): fold copyMineProperties int… |
 | intermine | 19 ((withheld), im-89g.12-511-tes…, im-9n4.56-rebuild…...) | maint/im-ee7.2-batch-intermine | 11-15 06:21 (18d) | - \| intermine: convert all build files to G… |
 | intermine | 19 ((withheld), im-89g.12-511-tes…, im-9n4.56-rebuild…...) | maint/im-ee7.2-batch-sources | 11-15 07:16 (18d) | - \| testmine: convert build files to Gradle… |
 | intermine | 19 ((withheld), im-89g.12-511-tes…, im-9n4.56-rebuild…...) | maint/im-ee7.2-gradle-76-flip | 11-15 10:27 (17d) | - \| build: root testReport tasks use the Gr… |
