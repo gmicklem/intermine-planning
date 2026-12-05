@@ -1,6 +1,6 @@
-# STATUS 2026-12-05 10:04 UTC
+# STATUS 2026-12-05 11:03 UTC
 
-Generated 2026-12-05 10:04 UTC / 2026-12-05 10:04 GMT. Sprint dashboard for the InterMine and BlueGenes maintenance effort.
+Generated 2026-12-05 11:03 UTC / 2026-12-05 11:03 GMT. Sprint dashboard for the InterMine and BlueGenes maintenance effort.
 
 Times are UTC. Agent state: running = unfinished and written to in the last 10 min; stalled = unfinished and silent for 10 min or more; finished = last message ended its turn (no tool call pending).
 
@@ -125,7 +125,7 @@ No open child issues.
 
 | Agent | Model | State | Started | Last | In | Cache | Out |
 |---|---|---|---|---|---|---|---|
-| main session | fable-5-2 | running | 11-24 22:09 | 10:01 | 324 | 20.17M | 110.6k |
+| main session | fable-5-2 | idle | 11-24 22:09 | 10:01 | 324 | 20.17M | 110.6k |
 | Read-only survey of the InterMine Java back… | opus-5-5 | finished | 11-15 00:18 | 11-15 00:20 | 42 | 1.05M | 9.0k |
 | Read-only survey of BlueGenes, the ClojureS… | opus-5-5 | finished | 11-15 00:18 | 11-15 00:20 | 22 | 347.5k | 8.3k |
 | Read-only survey of four repos under /Users… | opus-5-5 | finished | 11-15 00:18 | 11-15 00:21 | 26 | 863.6k | 7.5k |
@@ -425,7 +425,7 @@ Tokens are de-duplicated per API message (streamed records share one message id)
 | intermine | 19 ((withheld), im-89g.12-511-tes…, im-9n4.56-rebuild…...) | maint/im-ee7.2-batch-bio | 11-15 09:32 (20d) | - \| build(bio): fold copyMineProperties int… |
 | intermine | 19 ((withheld), im-89g.12-511-tes…, im-9n4.56-rebuild…...) | maint/im-ee7.2-batch-intermine | 11-15 06:21 (20d) | - \| intermine: convert all build files to G… |
 | intermine | 19 ((withheld), im-89g.12-511-tes…, im-9n4.56-rebuild…...) | maint/im-ee7.2-batch-sources | 11-15 07:16 (20d) | - \| testmine: convert build files to Gradle… |
-| intermine | 19 ((withheld), im-89g.12-511-tes…, im-9n4.56-rebuild…...) | maint/im-ee7.2-gradle-76-flip | 11-15 10:27 (19d) | - \| build: root testReport tasks use the Gr… |
+| intermine | 19 ((withheld), im-89g.12-511-tes…, im-9n4.56-rebuild…...) | maint/im-ee7.2-gradle-76-flip | 11-15 10:27 (20d) | - \| build: root testReport tasks use the Gr… |
 | intermine | 19 ((withheld), im-89g.12-511-tes…, im-9n4.56-rebuild…...) | maint/im-ee7.2-plugin-gradle7 | 11-15 05:06 (20d) | - \| build(plugin): lazy tasks, no init task… |
 | intermine | 19 ((withheld), im-89g.12-511-tes…, im-9n4.56-rebuild…...) | maint/im-ee7.3-catalog-modules | 11-15 11:52 (19d) | - \| docs: describe the version catalog; the… |
 | intermine | 19 ((withheld), im-89g.12-511-tes…, im-9n4.56-rebuild…...) | maint/im-ee7.3-gradle-814-flip | 11-15 13:27 (19d) | - \| build(plugin): addStrutsConfig no longe… |
@@ -434,7 +434,7 @@ Tokens are de-duplicated per API message (streamed records share one message id)
 | intermine | 19 ((withheld), im-89g.12-511-tes…, im-9n4.56-rebuild…...) | maint/im-jqz.1-jdbc-jackson | 11-15 03:31 (20d) | - \| deps: drop duplicate commons-math3 3.0 … |
 | intermine | 19 ((withheld), im-89g.12-511-tes…, im-9n4.56-rebuild…...) | maint/im-jqz.7-weak-deps | 11-15 05:51 (20d) | - \| deps: remove orphan vendored bobo-brows… |
 | intermine | 19 ((withheld), im-89g.12-511-tes…, im-9n4.56-rebuild…...) | maint/im-jqz.8-flaky-tests | 11-15 07:24 (20d) | - \| integrate: make DataTracker.clear() saf… |
-| intermine | 19 ((withheld), im-89g.12-511-tes…, im-9n4.56-rebuild…...) | maint/im-rkn.3-baseline | 06-12 11:01 (175d) | - \| Merge pull request #2460 from intermine… |
+| intermine | 19 ((withheld), im-89g.12-511-tes…, im-9n4.56-rebuild…...) | maint/im-rkn.3-baseline | 06-12 11:01 (176d) | - \| Merge pull request #2460 from intermine… |
 | bluegenes | 4 (im-9n4.61-pubmed-…, im-7os.62-reagent…, im-7os.63-reagent…) | maint-2026 | 11-20 18:56 (14d) | ahead 156 vs dev \| Merge maint/im-9n4.61-pubmed-link-pin: … |
 | bluegenes | 4 (im-9n4.61-pubmed-…, im-7os.62-reagent…, im-7os.63-reagent…) | maint/im-28e.2-cypress-13 | 11-15 11:09 (19d) | - \| docs, cypress: how to run the suite; ta… |
 | bluegenes | 4 (im-9n4.61-pubmed-…, im-7os.62-reagent…, im-7os.63-reagent…) | maint/im-28e.3-gh-actions | 11-15 05:31 (20d) | - \| docs: CI badge and Continuous integrati… |
