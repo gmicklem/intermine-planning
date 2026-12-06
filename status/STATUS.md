@@ -1,10 +1,10 @@
-# STATUS 2026-12-06 16:00 UTC
+# STATUS 2026-12-06 17:00 UTC
 
-Generated 2026-12-06 16:00 UTC / 2026-12-06 16:00 GMT. Sprint dashboard for the InterMine and BlueGenes maintenance effort.
+Generated 2026-12-06 17:00 UTC / 2026-12-06 17:00 GMT. Sprint dashboard for the InterMine and BlueGenes maintenance effort.
 
 Times are UTC. Agent state: running = unfinished and written to in the last 10 min; stalled = unfinished and silent for 10 min or more; finished = last message ended its turn (no tool call pending).
 
-Subagents: 0 running, 2 stalled, 261 finished.
+Subagents: 1 running, 2 stalled, 261 finished.
 
 ## Beads summary
 
@@ -125,7 +125,7 @@ No open child issues.
 
 | Agent | Model | State | Started | Last | In | Cache | Out |
 |---|---|---|---|---|---|---|---|
-| main session | fable-5-2 | running | 11-24 22:09 | 15:54 | 324 | 20.17M | 110.6k |
+| main session | fable-5-2 | running | 11-24 22:09 | 16:59 | 330 | 20.68M | 115.4k |
 | Read-only survey of the InterMine Java back… | opus-5-5 | finished | 11-15 00:18 | 11-15 00:20 | 42 | 1.05M | 9.0k |
 | Read-only survey of BlueGenes, the ClojureS… | opus-5-5 | finished | 11-15 00:18 | 11-15 00:20 | 22 | 347.5k | 8.3k |
 | Read-only survey of four repos under /Users… | opus-5-5 | finished | 11-15 00:18 | 11-15 00:21 | 26 | 863.6k | 7.5k |
@@ -389,6 +389,7 @@ No open child issues.
 | Embargoed item | opus-5-5 | finished | 11-30 14:33 | 11-30 14:37 | 70 | 1.98M | 22.3k |
 | Embargoed item | opus-4-8 | finished | 11-30 15:11 | 11-30 15:46 | 226 | 23.03M | 137.4k |
 | Embargoed item | opus-5-5 | finished | 11-30 22:54 | 12-01 00:29 | 574 | 82.63M | 199.2k |
+| Embargoed item | opus-5-5 | running | 16:58 | 17:00 | 42 | 1.76M | 7.6k |
 
 Note: 1464 non-agent .output file(s) skipped (empty or plain-text task output)
 
@@ -396,12 +397,12 @@ Note: 1464 non-agent .output file(s) skipped (empty or plain-text task output)
 
 | Scope | Model | Msgs | In | Cache rd | Cache wr | Out |
 |---|---|---|---|---|---|---|
-| main | fable-5-2 | 129 | 324 | 18.94M | 1.23M | 110.6k |
+| main | fable-5-2 | 132 | 330 | 19.31M | 1.38M | 115.4k |
 | subagents | fable-5-1 | 1 | 4 | 712.4k | 3.9k | 428 |
 | subagents | fable-5-2 | 11 | 26 | 2.54M | 793.9k | 21.0k |
 | subagents | haiku-5-5 | 3 | 6 | 3.5k | 19.0k | 1.6k |
 | subagents | opus-4-8 | 222 | 444 | 58.96M | 652.0k | 204.9k |
-| subagents | opus-5-5 | 9078 | 18.5k | 1.97B | 44.31M | 6.58M |
+| subagents | opus-5-5 | 9099 | 18.5k | 1.97B | 44.42M | 6.59M |
 | subagents | sonnet-5-5 | 12026 | 24.4k | 1.56B | 52.96M | 7.73M |
 
 Tokens are de-duplicated per API message (streamed records share one message id).
