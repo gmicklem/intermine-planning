@@ -1,10 +1,10 @@
-# STATUS 2026-12-06 17:00 UTC
+# STATUS 2026-12-06 18:00 UTC
 
-Generated 2026-12-06 17:00 UTC / 2026-12-06 17:00 GMT. Sprint dashboard for the InterMine and BlueGenes maintenance effort.
+Generated 2026-12-06 18:00 UTC / 2026-12-06 18:00 GMT. Sprint dashboard for the InterMine and BlueGenes maintenance effort.
 
 Times are UTC. Agent state: running = unfinished and written to in the last 10 min; stalled = unfinished and silent for 10 min or more; finished = last message ended its turn (no tool call pending).
 
-Subagents: 1 running, 2 stalled, 261 finished.
+Subagents: 0 running, 2 stalled, 262 finished.
 
 ## Beads summary
 
@@ -125,7 +125,7 @@ No open child issues.
 
 | Agent | Model | State | Started | Last | In | Cache | Out |
 |---|---|---|---|---|---|---|---|
-| main session | fable-5-2 | running | 11-24 22:09 | 16:59 | 330 | 20.68M | 115.4k |
+| main session | fable-5-2 | running | 11-24 22:09 | 17:54 | 348 | 21.79M | 121.3k |
 | Read-only survey of the InterMine Java back… | opus-5-5 | finished | 11-15 00:18 | 11-15 00:20 | 42 | 1.05M | 9.0k |
 | Read-only survey of BlueGenes, the ClojureS… | opus-5-5 | finished | 11-15 00:18 | 11-15 00:20 | 22 | 347.5k | 8.3k |
 | Read-only survey of four repos under /Users… | opus-5-5 | finished | 11-15 00:18 | 11-15 00:21 | 26 | 863.6k | 7.5k |
@@ -389,7 +389,7 @@ No open child issues.
 | Embargoed item | opus-5-5 | finished | 11-30 14:33 | 11-30 14:37 | 70 | 1.98M | 22.3k |
 | Embargoed item | opus-4-8 | finished | 11-30 15:11 | 11-30 15:46 | 226 | 23.03M | 137.4k |
 | Embargoed item | opus-5-5 | finished | 11-30 22:54 | 12-01 00:29 | 574 | 82.63M | 199.2k |
-| Embargoed item | opus-5-5 | running | 16:58 | 17:00 | 42 | 1.76M | 7.6k |
+| Embargoed item | opus-5-5 | finished | 16:58 | 17:31 | 332 | 35.71M | 126.3k |
 
 Note: 1464 non-agent .output file(s) skipped (empty or plain-text task output)
 
@@ -397,12 +397,12 @@ Note: 1464 non-agent .output file(s) skipped (empty or plain-text task output)
 
 | Scope | Model | Msgs | In | Cache rd | Cache wr | Out |
 |---|---|---|---|---|---|---|
-| main | fable-5-2 | 132 | 330 | 19.31M | 1.38M | 115.4k |
+| main | fable-5-2 | 138 | 348 | 20.40M | 1.39M | 121.3k |
 | subagents | fable-5-1 | 1 | 4 | 712.4k | 3.9k | 428 |
 | subagents | fable-5-2 | 11 | 26 | 2.54M | 793.9k | 21.0k |
 | subagents | haiku-5-5 | 3 | 6 | 3.5k | 19.0k | 1.6k |
 | subagents | opus-4-8 | 222 | 444 | 58.96M | 652.0k | 204.9k |
-| subagents | opus-5-5 | 9099 | 18.5k | 1.97B | 44.42M | 6.59M |
+| subagents | opus-5-5 | 9244 | 18.8k | 2.00B | 44.67M | 6.71M |
 | subagents | sonnet-5-5 | 12026 | 24.4k | 1.56B | 52.96M | 7.73M |
 
 Tokens are de-duplicated per API message (streamed records share one message id).
@@ -454,7 +454,7 @@ Tokens are de-duplicated per API message (streamed records share one message id)
 | imcljs | 1 | maint/im-7os.3-imcljs-deps-edn | 11-15 02:46 (21d) | - \| deps: bump clj-http 3.10.0 to 3.13.0 [i… |
 | im-tables-3 | 2 (im-9n4.61-pubmed-…) | maint-2026 | 11-23 21:58 (12d) | ahead 51 vs dev \| Merge maint/im-jqz.69-esyn-removal: rem… |
 | im-tables-3 | 2 (im-9n4.61-pubmed-…) | maint/im-7os.3-im-tables-deps-edn | 11-15 12:05 (21d) | - \| test: lein kaocha honours IM_TABLES_SER… |
-| im-tables-3 | 2 (im-9n4.61-pubmed-…) | maint/im-9n4.61-pubmed-link | 11-20 17:53 (15d) | - \| [im-9n4.61] A Publication.pubMedId cell… |
+| im-tables-3 | 2 (im-9n4.61-pubmed-…) | maint/im-9n4.61-pubmed-link | 11-20 17:53 (16d) | - \| [im-9n4.61] A Publication.pubMedId cell… |
 | bluegenes-tool-store | 1 | maint-2026 | 11-17 18:48 (18d) | ahead 22 vs master \| Merge maint/im-8dd.11-ci: GitHub Action… |
 | bluegenes-tool-store | 1 | maint/im-7os.3-tool-store-deps-edn | 11-15 02:33 (21d) | - \| deps: remove unused ring/ring-defaults … |
 | bluegenes-tool-store | 1 | maint/im-7os.6-tool-store-fixes | 11-15 09:48 (21d) | - \| deps: bump commons-compress 1.19 -> 1.2… |
@@ -465,6 +465,7 @@ WT = number of git worktrees (extra ones named). Branches shown: maint-2026 and 
 
 | Start | Bead | Agent | Model | In | Cache | Out | Outcome | Notes |
 |---|---|---|---|---|---|---|---|---|
+| 16:58 | im-ct0 | Embargoed item | opus | 332 | 35.71M | 126.3k | done |  |
 | 11-30 22:54 | im-ct0 | Embargoed item | opus | 574 | 82.63M | 199.2k | done |  |
 | 11-30 15:11 | im-ct0 | Embargoed item | opus | 226 | 23.03M | 137.4k | done |  |
 | 11-30 14:22 | im-ct0 | Embargoed item | opus | 614 | 108.91M | 222.4k | done |  |
@@ -484,6 +485,5 @@ WT = number of git worktrees (extra ones named). Branches shown: maint-2026 and 
 | 11-20 03:08 | im-ct0 | Embargoed item | opus | 0 | 0 | 0 | success |  |
 | 11-20 03:05 | im-9n4.48 | cited-PMID set, scope full,… | opus | 0 | 0 | 0 | success | [tokens: 462989 total from the task not… |
 | 11-20 02:50 | im-ct0 | Embargoed item | opus | 0 | 0 | 0 | success |  |
-| 11-20 02:25 | im-ct0 | Embargoed item | opus | 0 | 0 | 0 | success |  |
 
-Showing the 20 most recent of 251 runs.
+Showing the 20 most recent of 252 runs.
