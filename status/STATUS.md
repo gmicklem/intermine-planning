@@ -1,6 +1,6 @@
-# STATUS 2026-12-07 22:00 UTC
+# STATUS 2026-12-07 23:00 UTC
 
-Generated 2026-12-07 22:00 UTC / 2026-12-07 22:00 GMT. Sprint dashboard for the InterMine and BlueGenes maintenance effort.
+Generated 2026-12-07 23:00 UTC / 2026-12-07 23:00 GMT. Sprint dashboard for the InterMine and BlueGenes maintenance effort.
 
 Times are UTC. Agent state: running = unfinished and written to in the last 10 min; stalled = unfinished and silent for 10 min or more; finished = last message ended its turn (no tool call pending).
 
@@ -125,7 +125,7 @@ No open child issues.
 
 | Agent | Model | State | Started | Last | In | Cache | Out |
 |---|---|---|---|---|---|---|---|
-| main session | fable-5-2 | idle | 11-24 22:09 | 21:49 | 396 | 25.14M | 131.0k |
+| main session | fable-5-2 | idle | 11-24 22:09 | 22:49 | 396 | 25.14M | 131.0k |
 | Read-only survey of the InterMine Java back… | opus-5-5 | finished | 11-15 00:18 | 11-15 00:20 | 42 | 1.05M | 9.0k |
 | Read-only survey of BlueGenes, the ClojureS… | opus-5-5 | finished | 11-15 00:18 | 11-15 00:20 | 22 | 347.5k | 8.3k |
 | Read-only survey of four repos under /Users… | opus-5-5 | finished | 11-15 00:18 | 11-15 00:21 | 26 | 863.6k | 7.5k |
@@ -193,7 +193,7 @@ No open child issues.
 | You are a worker agent in the InterMine mai… | sonnet-5-5 | finished | 11-15 19:57 | 11-15 20:15 | 112 | 5.77M | 37.6k |
 | You are a worker agent in the BlueGenes mai… | sonnet-5-5 | finished | 11-15 20:18 | 11-15 21:53 | 268 | 22.84M | 94.5k |
 | You are a worker agent in the BlueGenes mai… | sonnet-5-5 | finished | 11-15 20:19 | 11-15 20:24 | 38 | 1.31M | 16.1k |
-| You are a worker agent in the InterMine mai… | sonnet-5-5 | stalled 21d | 11-15 20:40 | 11-15 22:00 | 32 | 956.0k | 9.4k |
+| You are a worker agent in the InterMine mai… | sonnet-5-5 | stalled 22d | 11-15 20:40 | 11-15 22:00 | 32 | 956.0k | 9.4k |
 | You are a worker in the InterMine/BlueGenes… | opus-5-5 | finished | 11-15 21:56 | 11-15 23:15 | 254 | 18.13M | 86.3k |
 | You are a worker in the InterMine maintenan… | sonnet-5-5 | finished | 11-15 21:57 | 11-15 22:08 | 126 | 9.15M | 51.4k |
 | You are a worker in the InterMine maintenan… | sonnet-5-5 | finished | 11-15 22:01 | 11-15 22:25 | 144 | 6.17M | 32.0k |
@@ -411,7 +411,7 @@ Tokens are de-duplicated per API message (streamed records share one message id)
 
 | Repo | WT | Branch | Last commit | vs dev \| subject |
 |---|---|---|---|---|
-| intermine | 19 ((withheld), im-89g.12-511-tes…, im-9n4.56-rebuild…...) | maint-2026 | 11-23 22:29 (13d) | ahead 323 vs dev \| Merge maint/im-jqz.69-esyn-release-note… |
+| intermine | 19 ((withheld), im-89g.12-511-tes…, im-9n4.56-rebuild…...) | maint-2026 | 11-23 22:29 (14d) | ahead 323 vs dev \| Merge maint/im-jqz.69-esyn-release-note… |
 | intermine | 19 ((withheld), im-89g.12-511-tes…, im-9n4.56-rebuild…...) | maint/im-89g.1-ci-actions | 11-15 04:45 (22d) | - \| docs: update README badges, PR template… |
 | intermine | 19 ((withheld), im-89g.12-511-tes…, im-9n4.56-rebuild…...) | maint/im-89g.1-ci-fix | 11-15 06:28 (22d) | - \| ci: stop using sudo -E -u postgres; con… |
 | intermine | 19 ((withheld), im-89g.12-511-tes…, im-9n4.56-rebuild…...) | maint/im-89g.1-ci-fix2 | 11-15 06:54 (22d) | - \| ci: fix PostgreSQL 15+ public schema pr… |
