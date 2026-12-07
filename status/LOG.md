@@ -290,3 +290,9 @@ default (a mine has to configure it).
 - Nothing running at close: no workers, gates or builds. Queue unchanged: im-9n4.53, im-9n4.51, im-9n4.58.
 - For a recreated sandbox: `repos/RESTART.md` (on the host mount, in no repository) has the restore steps; the sandbox-only files (demo jars and scripts, registry jar and cache, tools, dotfiles, session logs, tool inventory) are copied to `repos/.sandbox-disk/sandbox-home-backup-2026-11-24/` and verified. The demo mines' databases are Docker volumes and are not saved: the 6.0.0 demo is rebuilt from the cache in about 25 minutes.
 - Not done at this close: `repos/.sandbox-disk/scratch/` (4.6 GB, host disk) and old merged worktrees were left for review.
+
+## Checkpoint 32, 7 Dec 2026 ~23:40 UTC (session close)
+
+- Work since checkpoint 31 was on the embargoed item only; detail is in the private notes.
+- Nothing is running: no workers, no gates, no builds.
+- Next session: continue with the embargoed item from the private notes (ORCHESTRATOR-NOTES.md, last section).
