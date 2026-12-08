@@ -332,3 +332,13 @@ default (a mine has to configure it).
   on the 5.2.0 line (left for now, Gos 8 Dec); private material for lines older than 5.0 stays private
   until those mines confirm.
 - Nothing is running.
+
+## Checkpoint 35, 9 Dec 2026 (session close; the next session is in a new sandbox with more memory)
+
+- Public record of the security fixes added: `docs/security_fixes/` (index, announcement text, how
+  5.1.1 and 5.0.9 were published on Maven Central, how FlyMine and HumanMine were upgraded).
+- Pull requests opened with Gos's word: intermine/flymine 12 and intermine/humanmine 13 (DWR test
+  pages off in the built web application); the same block is on `master` of the gmicklem forks.
+- For the new sandbox: `repos/RESTART.md` (host mount) is updated to 9 Dec, the home backup under
+  `repos/.sandbox-disk/` is refreshed, and the hand-over memory note is rewritten.
+- Nothing is running. No workers, no gates, no builds.
