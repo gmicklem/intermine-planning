@@ -654,7 +654,10 @@ print what the guide says. Automated: agents ran exactly this (im-ee7 series), n
 **6.2 A Gradle 4.9 mine on 5.2.0.** Take upstream `intermine/humanmine` `master` (Gradle 4.9,
 `imVersion=5.0.+`) and apply only UPGRADING-build.md "5.0.x, 5.1.0 or 5.1.1 to 5.2.0" (it stays on Gradle 4.9,
 or moves to 6.9.4); point it at the 5.2.0 artefacts (`mavenLocal` until 5.2.0 is published); `buildDB` and
-`war`. This is the promise of 5.2.0: an existing mine needs only a version bump plus the three edits.
+`war`. Run `./gradlew :webapp:copyWebappContent` once before the first `war` of a fresh checkout, or the
+first war has no `web.xml` (built with HumanMine on Gradle 4.9 and 6.9.4, 8 Dec 2026; `$rootDir` for the
+SO paths was also needed on Gradle 4.9 there). This is the promise of 5.2.0: an existing mine needs only a
+version bump plus the few edits of the guide.
 Automated: a smoke build of a copy of FlyMine on 6.9.4 (agents).
 
 **6.3 The bio-source forks' own tests.** In `repos/humanmine-bio-sources` and `repos/flymine-bio-sources`

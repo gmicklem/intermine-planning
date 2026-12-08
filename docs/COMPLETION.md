@@ -591,7 +591,8 @@ versions are identical):
 - Versioning policy (http://intermine.org/im-docs/docs/intermine/intermine-versions/): semantic versioning;
   "MAJOR incompatible API changes", "PATCH backwards-compatible bug fixes". Hence 5.1.1 and 5.0.9 (patch,
   the security releases), 5.2.0 (minor: a mine can stay on Gradle 4.9, but it must edit its build files a little (versions,
-  gretty, `webXml` on its war task) and the bio-source POM scopes changed) and 6.0.0
+  gretty; `:webapp:copyWebappContent` once before the first war of a fresh checkout; `webXml` on its
+  war task is optional) and the bio-source POM scopes changed) and 6.0.0
   (major, build-incompatible).
 - intermine's own `CONTRIBUTING.md` (on `maint-2026`) adds: "Branch from `dev` and open your pull request
   against `dev`. `master` only receives releases." and that "InterMine CI" and "Checkstyle" must be green.
