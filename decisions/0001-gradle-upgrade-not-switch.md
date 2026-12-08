@@ -36,7 +36,8 @@ Upgrade Gradle in steps and keep Gradle as the build system (`plans/00-overview.
 
 Positive:
 - Deployers keep the plugin they already use; their mines are not rewritten.
-- Each step has a clear gate and the first step (6.9.4) is landable as a non-breaking 5.2.0.
+- Each step has a clear gate and the first step (6.9.4) is landable as 5.2.0, a minor release that still
+  runs on Gradle 4.9 (not drop-in: mines make a few build file edits, see `docs/UPGRADING-build.md` in intermine).
 - A version catalog plus dependabot/renovate makes later bumps routine; the plan expects a modest upgrade
   roughly every two years, not another rewrite.
 

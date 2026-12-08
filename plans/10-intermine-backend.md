@@ -74,7 +74,7 @@ Each workstream is a beads epic; bullets become issues.
 - B5 updates the humanmine and flymine `gradle.properties`/`build.gradle` as deployer examples, and adds `docs/UPGRADING-build.md` as a migration guide for deployers.
 - Tier 1 dependency bumps are chosen to be non-breaking for deployers' Java code.
 - Fallback if B2 proves slow (B1-B3 together are the critical path and the largest single risk): ship Gradle 6.9.4 plus Tier 1 dependency bumps plus modern CI as **5.2.0**, which still helps deployers, with Gradle 8 / JDK 17 as **6.0**.
-- Gos's decision (15 Nov 2026): breaking changes for deployers are acceptable once Tier 1 security plus Gradle 6.9.4 is landable as a non-breaking 5.2.0.
+- Gos's decision (15 Nov 2026): breaking changes for deployers are acceptable once Tier 1 security plus Gradle 6.9.4 is landable as a non-breaking 5.2.0. [As built, 5.2.0 is a minor release: it runs on Gradle 4.9, but mines make a few build file edits.]
 - The actual release is a human step with Sonatype credentials.
 
 ## Verification (intermine)

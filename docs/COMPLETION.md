@@ -475,7 +475,9 @@ is what gets built and published.
 - [ ] **5.10 Announce.** Who: **Gos**. The guide: "announcements are posted on twitter and the mailing lists
   and discussed in detail on the community calls". A short post: what 6.0.0 is (maintenance major
   release, no data-model change), who must act (every mine: build upgrade, `UPGRADING-build.md`), that
-  5.2.0 is the drop-in update for mines that cannot move yet, and the support route (GitHub issues).
+  5.2.0 is the smaller update for mines that cannot move yet (it still runs on Gradle 4.9 and JDK 8,
+  but it is not drop-in: a few build file edits, see `UPGRADING-build.md`), and the support route
+  (GitHub issues).
   Whether the `intermine/im-docs` documentation site needs a 6.0 version is open *(unverified)*.
 
 ---
@@ -588,7 +590,8 @@ versions are identical):
   mailing lists and discussed in detail on the community calls."
 - Versioning policy (http://intermine.org/im-docs/docs/intermine/intermine-versions/): semantic versioning;
   "MAJOR incompatible API changes", "PATCH backwards-compatible bug fixes". Hence 5.1.1 and 5.0.9 (patch,
-  the security releases), 5.2.0 (minor, because mines must change their build files a little) and 6.0.0
+  the security releases), 5.2.0 (minor: a mine can stay on Gradle 4.9, but it must edit its build files a little (versions,
+  gretty, `webXml` on its war task) and the bio-source POM scopes changed) and 6.0.0
   (major, build-incompatible).
 - intermine's own `CONTRIBUTING.md` (on `maint-2026`) adds: "Branch from `dev` and open your pull request
   against `dev`. `master` only receives releases." and that "InterMine CI" and "Checkstyle" must be green.
@@ -666,7 +669,7 @@ removed dependencies, webapp fixes, API fixes, docs, CI. For intermine 5.2.0: th
 "5.2.0 changes" in docs/RELEASING.md.>
 
 ### For deployers
-<Non-breaking (5.2.0) / breaking (6.0.0). Migration guide: docs/UPGRADING-build.md, section ...>
+<Minor, a few build file edits, Gradle 4.9 still works (5.2.0) / breaking (6.0.0). Migration guide: docs/UPGRADING-build.md, section ...>
 
 ## Testing
 

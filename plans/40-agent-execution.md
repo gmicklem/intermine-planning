@@ -53,5 +53,5 @@ Realism note: B1-B3 together are the critical path and the largest single risk. 
 - All GitHub work under `gmicklem/*`; planning repo `gmicklem/intermine-planning`; non-default branches pushed to `gmicklem/intermine`.
 - Cloning the BlueGenes sibling repos and installing the beads/dolt tooling: approved.
 - Public HumanMine/FlyMine read-only for tests: approved.
-- Breaking changes for deployers are acceptable once Tier 1 security plus Gradle 6.9.4 is landable as a non-breaking 5.2.0.
+- Breaking changes for deployers are acceptable once Tier 1 security plus Gradle 6.9.4 is landable as a non-breaking 5.2.0. [As built, 5.2.0 is a minor release: it runs on Gradle 4.9, but mines make a few build file edits.]
 - Dependency hygiene rules in 5b (weak-dependency removal, replacement vetting log, reduced explicit `dependsOn`); see [10-intermine-backend.md](10-intermine-backend.md).
