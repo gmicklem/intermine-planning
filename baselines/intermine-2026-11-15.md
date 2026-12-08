@@ -1,5 +1,7 @@
 # InterMine back end baseline, 15 Nov 2026 (im-rkn.3)
 
+Note (8 Dec 2026): the maintenance release called 5.1.1 in this document is now 5.2.0; InterMine 5.1.1 is the security release of 8 December 2026.
+
 This is the measured state of the unmodified InterMine Java back end (`dev` at `77cf7068da`) built and tested the way CI does it, on JDK 8, Gradle 4.9 and PostgreSQL 18 in the sprint sandbox. Every later change is judged against these numbers. The rule from `plans/10-intermine-backend.md` applies: the number of passing tests must not drop below this baseline.
 
 **Result: green.** All 2,279 tests pass. Checkstyle is clean, and the full gate takes 6 to 9 minutes. The two `testBatchesCache` tests in objectstore are **flaky**: they fail in roughly half the runs on PG18 and in 1 of 5 runs on PG14, so treat them as known-flaky rather than as regressions (see [Known problems](#known-problems)).

@@ -1,4 +1,4 @@
-# Manual test plan: InterMine 5.1.1 and 6.0.0 (and BlueGenes 1.5.0)
+# Manual test plan: InterMine 5.2.0 and 6.0.0 (and BlueGenes 1.5.0)
 
 For Gos. A progressive set of manual checks, from what a user sees to what a deployer does: the
 BlueGenes interface first, then the legacy webapp, the web services, the documentation, installing and
@@ -13,23 +13,28 @@ second look. "Automated: none" is where your test is the only one.
 Facts were checked on 16 Nov 2026, 18:00-18:40 UTC against the running stacks (5.0.8 on the default
 stack before it was taken down, then 6.0.0 on the `ut` stack). Anything not checked is *(unverified)*.
 
+Numbering (8 Dec 2026): the maintenance release on the Gradle 6.9.4 line was called 5.1.1 when this plan
+was written and is now **5.2.0** (branch `release/5.2.0-candidate`). InterMine 5.1.1 is the security
+release of 8 December 2026. A default stack built before the rename (head b9355b129e) reports "5.1.1" at
+`/service/version/intermine`; it reports "5.2.0" once it is rebuilt from the current branch head.
+
 ---
 
 ## 0. Setup
 
 ### 0.1 What runs where
 
-| | 5.1.1 line | 6.0.0 line |
+| | 5.2.0 line | 6.0.0 line |
 |---|---|---|
 | InterMine webapp (legacy UI) | http://localhost:8090/humanmine | http://localhost:18090/humanmine |
 | Web services | http://localhost:8090/humanmine/service | http://localhost:18090/humanmine/service |
 | **BlueGenes under test** (`maint-2026` `38260724`, to become 1.5.0) | http://localhost:5001 | http://localhost:15001 |
 | BlueGenes 1.4.5 (the stack's own, released; for "was it already like this?") | http://localhost:5000 | http://localhost:15000 |
 | Solr / Postgres | :8983 / :15432 | :18983 / :25432 |
-| Built from | `release/5.1.1-candidate` `b9355b129e` (rdfc2im `--intermine-src`) | `maint-2026` (rdfc2im `--intermine-src --stack-name ut`) |
+| Built from | `release/5.2.0-candidate` `b9355b129e` (rdfc2im `--intermine-src`) | `maint-2026` (rdfc2im `--intermine-src --stack-name ut`) |
 
 State on 16 Nov 19:00 UTC: **both stacks are up and built from the sprint branches**: the default
-stack from `release/5.1.1-candidate` b9355b129e (`/service/version/intermine` "5.1.1"), the `ut` stack from
+stack from `release/5.2.0-candidate` b9355b129e (`/service/version/intermine` "5.1.1" at that head, now 5.2.0), the `ut` stack from
 `maint-2026` 5351d0c301 (`/service/version/intermine` "6.0.0"; two small commits behind the branch head,
 which only adds webapp fixes). Both pass the 20 live tests and return identical counts for 13 reference
 queries (113 genes, 13,546 proteins, 2,883 pathways, 78,100 GO terms, 450 gene-pathway rows, ...). Before
@@ -39,7 +44,7 @@ load scripts from cdn.intermine.org, cdn.jsdelivr.net and code.jquery.com), whic
 is started separately on 5001/15001.
 
 **New BlueGenes (maint-2026 669ae3ee) is running** since 16 Nov 19:00 UTC: http://localhost:15001 (against the
-6.0.0 mine) and http://localhost:5001 (against the 5.1.1 mine), both bound to 0.0.0.0. Restart and stop recipes:
+6.0.0 mine) and http://localhost:5001 (against the 5.2.0 mine), both bound to 0.0.0.0. Restart and stop recipes:
 `/home/agent/taskhomes/im-bg-serve/README.txt` in the sandbox. To reach everything from the Mac, run on the host
 (sandbox name `claude-repos`):
 
@@ -102,10 +107,10 @@ section 8: read it before section 1 so that a missing feature is not taken for a
   ```
   *(unverified: neither the relays nor port publishing have been tried from the Mac; the BlueGenes
   processes on 5001/15001 are expected to listen on all interfaces and need no relay.)*
-- [ ] Sanity check from the Mac (expected values are the 6.0.0 stack's on 16 Nov; 5.1.1 expected *(unverified)*):
+- [ ] Sanity check from the Mac (expected values are the 6.0.0 stack's on 16 Nov; 5.2.0 expected *(unverified)*):
   ```bash
   curl -s http://localhost:18090/humanmine/service/version/intermine   # "6.0.0"
-  curl -s http://localhost:8090/humanmine/service/version/intermine    # "5.1.1"
+  curl -s http://localhost:8090/humanmine/service/version/intermine    # "5.2.0" ("5.1.1" if the stack was built before 8 Dec)
   curl -s http://localhost:15001/version; echo                          # answers (BlueGenes up)
   ```
 
@@ -113,7 +118,7 @@ section 8: read it before section 1 so that a missing feature is not taken for a
 
 - Fill the tables: **PASS**, **FAIL** (with a few words), **SKIP** (why) or **N/A**. Notes column for
   anything odd even when it passes.
-- Suggested rhythm: one section on 6.0.0, then the same section on 5.1.1. The web front ends of the two
+- Suggested rhythm: one section on 6.0.0, then the same section on 5.2.0. The web front ends of the two
   lines are meant to behave the same (nearly every webapp fix was backported); the expected differences
   are listed where they occur.
 - When something fails: note the URL, what you did, what you saw, the time (UTC), take a screenshot, and
@@ -129,7 +134,7 @@ section 8: read it before section 1 so that a missing feature is not taken for a
 
 ## 1. BlueGenes user interface (start here)
 
-URLs: 6.0.0 http://localhost:15001, 5.1.1 http://localhost:5001. Routes are under `/humanmine/`
+URLs: 6.0.0 http://localhost:15001, 5.2.0 http://localhost:5001. Routes are under `/humanmine/`
 (`/humanmine/search`, `/humanmine/lists`, `/humanmine/querybuilder`, `/humanmine/templates`,
 `/humanmine/upload`, `/humanmine/regions`, `/humanmine/report/Gene/<id>`, `/humanmine/profile`,
 `/humanmine/admin`, `/humanmine/tools`).
@@ -147,7 +152,7 @@ home-page shortcut; Back and Forward buttons work; reload on each page keeps you
 counts Publication 38, Allele 7, Gene 1, Protein 1, and an organism facet "H. sapiens". Click the Gene
 category: 1 result. Clear it and apply the organism facet "H. sapiens": results stay (9 objects carry an
 organism). Then try `CYP2*` (partial), `CYP2D6 OR CYP3A4`, `"cytochrome P450"` (phrase). See sensible
-results, no error. (A facet value with a space returned nothing before 5.1.1, item 14 of the 5.1.1
+results, no error. (A facet value with a space returned nothing before 5.2.0, item 14 of the 5.2.0
 changes; on 5.0.8 the web service answered 0 hits, checked 16 Nov.) Automated: `search_test.js` (single
 term, OR, phrase, partial, boolean, category filter, organism filter *offered*); applying the organism
 facet in the UI: none.
@@ -276,7 +281,7 @@ www.humanmine.org (the mine's branding), and whatever an individual tool calls (
 an analytics id is configured (it is not). Automated: mine-tests `test_page_scripts_load` and
 `test_no_failed_requests_to_the_mine` (browser tests, not run against the local stack so far).
 
-| Test | 5.1.1 result | 6.0.0 result | Notes |
+| Test | 5.2.0 result | 6.0.0 result | Notes |
 |---|---|---|---|
 | 1.1 Home page | | | |
 | 1.2 Navigation | | | |
@@ -305,7 +310,7 @@ an analytics id is configured (it is not). Automated: mine-tests `test_page_scri
 
 ## 2. Legacy webapp user interface
 
-URLs: 6.0.0 http://localhost:18090/humanmine, 5.1.1 http://localhost:8090/humanmine. This is the
+URLs: 6.0.0 http://localhost:18090/humanmine, 5.2.0 http://localhost:8090/humanmine. This is the
 JSP/Struts interface many existing users still know; the grant direction retires it, so the aim is
 "nothing broken", not new features.
 
@@ -320,7 +325,7 @@ rdfc2im `test_classic_ui_webconfig_is_valid`; mine-tests `test_classic_webapp`; 
 0). Click Category Gene. Then search each of these and check you get a results page (possibly empty),
 never an error page: `a:b`, `a"b`, `"cytochrome P450"`, `Homo sapiens & co`, `CYP2D6 AND`, `(`. Facet
 links on the results page must work after such a search. Automated: unit tests of the search fixes
-(5.1.1 items 14 and 18); the UI: none.
+(5.2.0 items 14 and 18); the UI: none.
 
 **2.3 Report page** (`/report.do?id=<id>`; click PPARG from search). Summary, the collections with counts,
 displayers (pathways, publications, proteins), the "lists containing" box, export links on each table;
@@ -333,13 +338,13 @@ confirm page shows 4 matches and its controls work (this page referenced the dea
 im-jqz.43). Save as `legacy-A`. The list analysis page (`/bagDetails.do?bagName=legacy-A`): widgets
 draw: pathway and publication enrichment tables, chromosome distribution chart (may be empty, no
 locations). **Expected difference:** on 6.0.0 the charts are drawn by a local shim and the page loads
-nothing from Google; on 5.1.1 this one page still loads `www.gstatic.com/charts/loader.js` (5.1.1 change
+nothing from Google; on 5.2.0 this one page still loads `www.gstatic.com/charts/loader.js` (5.2.0 change
 10). Then MyMine > Lists: union/intersect/subtract `legacy-A` with a second list, rename, tag, delete.
 Automated: widget services in CI web-service tests (testmine); the page: none.
 
 **2.5 Templates** (`/templates.do`, then one template). Run `Gene_Protein` on `legacy-A`: 135 rows. The
 template form renders (it used `dec.boolean`, which current Tomcat rejects); type in a constraint: the
-autocompleter offers values (the DWR `getContent` method had to be re-listed, 5.1.1 item 22). As
+autocompleter offers values (the DWR `getContent` method had to be re-listed, 5.2.0 item 22). As
 superuser, edit a template, tag it `im:frontpage`, see it on the home page, remove the tag. Automated:
 `DwrIncludesTest` (that the method is listed); the page: rdfc2im checked `template.do` returns 200 with a
 full page.
@@ -347,9 +352,9 @@ full page.
 **2.6 Query builder** (`/customQuery.do`). Start from Gene, add a constraint, choose output columns, run;
 the autocompleter in constraint fields; save the query; MyMine > Saved queries shows it; Query history;
 import a query as XML (`/importQueries.do`) using the XML from "Export XML" of the saved query. Also
-open this link (a query without a `trail` parameter, which used to throw an exception, 5.1.1 item 20):
+open this link (a query without a `trail` parameter, which used to throw an exception, 5.2.0 item 20):
 `http://localhost:18090/humanmine/loadQuery.do?method=xml&skipBuilder=true&query=%3Cquery%20model%3D%22genomic%22%20view%3D%22Gene.symbol%22%3E%3C%2Fquery%3E`
-(port 8090 for 5.1.1): you get a results page with 113 genes. Automated: none for the pages.
+(port 8090 for 5.2.0): you get a results page with 113 genes. Automated: none for the pages.
 
 **2.7 MyMine, login, API key** (`/login.do`, `/mymine.do`). Log in as your own user and as superuser;
 tabs Lists, Saved queries, Templates, Account; on Account generate an API key (and see the token page);
@@ -358,7 +363,7 @@ active). Automated: none for the pages; the token web services in CI.
 
 **2.8 API page** (`/api.do`). The client library tabs (Python, Perl, Java, Ruby, JavaScript) with
 download links and examples; the code generated for a query (results page > "Python" etc.) and its
-JavaScript version, which loads im-tables from the mine (5.1.1 item 8). Automated: none.
+JavaScript version, which loads im-tables from the mine (5.2.0 item 8). Automated: none.
 
 **2.9 Export from a results table.** Export dialog: TSV, CSV, XML, JSON; Galaxy: the "Send to Galaxy"
 option appears and builds a link to usegalaxy.org (do not follow it through) *(whether it is enabled on
@@ -366,18 +371,18 @@ the demo mine unverified)*; FASTA/GFF3 need sequences (section 8). Automated: no
 
 **2.10 RDF/XML and N-Triples.** From a results table, or the web service links in 3.3: `format=rdf` and
 `format=ntriples` give RDF, also for classes without an ontology term (Pathway, GOTerm used to give HTTP
-500, 5.1.1 item 17). A gene's permanent URL (report page, "permanent URL") opens its report page.
+500, 5.2.0 item 17). A gene's permanent URL (report page, "permanent URL") opens its report page.
 Automated: unit tests (im-jqz.58); 3.3 below.
 
-**2.11 DWR debug pages are gone.** Open `/dwr/index.html`: HTTP 501, not a list of Java classes (5.1.1
+**2.11 DWR debug pages are gone.** Open `/dwr/index.html`: HTTP 501, not a list of Java classes (5.2.0
 item 16; 501 checked on 6.0.0, 200 on 5.0.8). Automated: unit test of the include list.
 
 **2.12 Session survives a redeploy** *(agent assistance needed)*. Log in, have the agent restart the
 mine's Tomcat (`docker restart rdfc2im-ut-mine rdfc2im-ut-bluegenes`), reload: on the second and later
-redeploys you stay logged in (forms have `serialVersionUID`, 5.1.1 item 20; the first redeploy after
+redeploys you stay logged in (forms have `serialVersionUID`, 5.2.0 item 20; the first redeploy after
 upgrading cannot restore old sessions). Optional. Automated: none.
 
-| Test | 5.1.1 result | 6.0.0 result | Notes |
+| Test | 5.2.0 result | 6.0.0 result | Notes |
 |---|---|---|---|
 | 2.1 Home page, no third-party scripts | | | |
 | 2.2 Keyword search, facets, special characters | | | |
@@ -399,13 +404,13 @@ upgrading cannot restore old sessions). Optional. Automated: none.
 Run from a terminal (Mac, after 0.2, or in the sandbox). Set the line once per run:
 
 ```bash
-export M=http://localhost:18090/humanmine/service     # 6.0.0; for 5.1.1 use http://localhost:8090/humanmine/service
+export M=http://localhost:18090/humanmine/service     # 6.0.0; for 5.2.0 use http://localhost:8090/humanmine/service
 export U=gos-ws-1@example.org P=test-password-1         # a throwaway account, created in 3.7
 Q='<query model="genomic" view="Gene.symbol Gene.primaryIdentifier"><constraint path="Gene.symbol" op="=" value="CYP2D6"/></query>'
 ```
 
 **3.1 Versions.** `curl -s $M/version; echo; curl -s $M/version/intermine; echo` gives `35` and
-`"6.0.0"` on 6.0.0 (checked); on 5.1.1 `"5.1.1"` and `35` *(unverified)*. `curl -s $M/version/release`
+`"6.0.0"` on 6.0.0 (checked); on 5.2.0 `"5.2.0"` and `35` *(unverified)*. `curl -s $M/version/release`
 gives `"@RELEASE_VERSION@"` on both lines and on 5.0.8 (a placeholder the demo build never fills; cosmetic).
 Automated: mine-tests `test_version`, `test_release_and_intermine_version`; rdfc2im `test_mine_serves_version`.
 
@@ -485,7 +490,7 @@ See `wasSuccessful: true` everywhere, sizes 4, 4, 7, 1 *(the exact parameter for
 and rename follow the InterMine web-service documentation and are unverified here)*. Automated: CI
 web-service tests (testmine).
 
-**3.9 Concurrent requests for the same list name and the same tag** (5.1.1 items 11 and 19).
+**3.9 Concurrent requests for the same list name and the same tag** (5.2.0 items 11 and 19).
 ```bash
 for i in 1 2 3 4 5; do
   curl -s -o /tmp/race-$i.json -w "%{http_code}\n" -u $U:$P -X POST -H 'Content-Type: text/plain' \
@@ -497,7 +502,7 @@ See: exactly one `200`, the other uploads `400` (the list already exists), never
 no `race-1_temp_*` in the list of lists; five `200` for the tags. Automated: unit tests of the fixes
 (im-jqz.36, im-jqz.57); against a running mine: none.
 
-**3.10 Delete the user** (5.1.1 item 11: `DELETE /service/user` returned 500 for a user owning a list
+**3.10 Delete the user** (5.2.0 item 11: `DELETE /service/user` returned 500 for a user owning a list
 without a description). Deregistration is two steps *(exact form unverified)*:
 ```bash
 curl -s -u $U:$P -X POST "$M/user/deregistration" | head -c 200; echo                 # gives a deregistration token
@@ -509,7 +514,7 @@ this very bug on 5.0.8).
 **3.11 Generated code.** `curl -s "$M/query/code?lang=py" --data-urlencode "query=$Q" | head -5` and
 `lang=js`: code that names the mine's URL and, for JavaScript, no cdn.intermine.org. Automated: none here.
 
-| Test | 5.1.1 result | 6.0.0 result | Notes |
+| Test | 5.2.0 result | 6.0.0 result | Notes |
 |---|---|---|---|
 | 3.1 Versions | | | |
 | 3.2 Model | | | |
@@ -527,8 +532,8 @@ this very bug on 5.0.8).
 
 ## 4. Documentation (read as a deployer would)
 
-Each line has its own copy of the intermine docs: 5.1.1 at
-`https://github.com/gmicklem/intermine/blob/release/5.1.1-candidate/docs/<file>`, 6.0.0 at
+Each line has its own copy of the intermine docs: 5.2.0 at
+`https://github.com/gmicklem/intermine/blob/release/5.2.0-candidate/docs/<file>`, 6.0.0 at
 `https://github.com/gmicklem/intermine/blob/maint-2026/docs/<file>`. Read them on GitHub (links and
 anchors are tested that way). For each: could you follow it without help? Is anything out of date,
 contradictory, or assuming knowledge you do not have? Note the paragraph.
@@ -543,16 +548,16 @@ builds and their order, `install_intermine.py`, common commands. You will use it
 **4.3 docs/TESTING.md.** What the tests need, how CI decides pass/fail, running one build's tests
 locally. You will use it in 5.2. Automated: none.
 
-**4.4 docs/UPGRADING-build.md** (the migration guide for deployers). 5.1.1 line: "5.0.x or 5.1.0 to
-5.1.1" and the two webapp warnings (EL keywords, dead CDN). 6.0.0 line: "Which versions go together",
-"Three edits that almost every mine needs", "5.1.1 to 6.0.0" steps 1-8, the HumanMine worked example
+**4.4 docs/UPGRADING-build.md** (the migration guide for deployers). 5.2.0 line: "5.0.x, 5.1.0 or 5.1.1 to
+5.2.0" and the two webapp warnings (EL keywords, dead CDN). 6.0.0 line: "Which versions go together",
+"Three edits that almost every mine needs", "5.2.0 to 6.0.0" steps 1-8, the HumanMine worked example
 (compare it with the real change: `git -C /Users/gos/claude_projects/update_intermine_planning/repos/humanmine diff --stat origin/master fork/maint-2026`),
 "cglib/commons-lang 2/Torque are gone", "Removed from"/"Changed in the webapp". Ask: would a mine
 maintainer know what to do, in what order, and how to check it worked? This becomes the announcement's
 main link. Automated: none (the steps were run on HumanMine and FlyMine by agents).
 
-**4.5 docs/RELEASING.md, dry read.** Every command in sections 1-5 for both lines (the 5.1.1 copy has the
-"5.1.1 changes" list): do you understand what each does and what you would type? List every word you
+**4.5 docs/RELEASING.md, dry read.** Every command in sections 1-5 for both lines (the 5.2.0 copy has the
+"5.2.0 changes" list): do you understand what each does and what you would type? List every word you
 had to look up. Compare with COMPLETION.md sections 4-5. Automated: none (2.7 rehearses the bundles).
 
 **4.6 BlueGenes docs** (`docs/building.md`, `docs/configuring.md`, README) and the libraries' READMEs,
@@ -560,7 +565,7 @@ plus [RELEASING-siblings.md](RELEASING-siblings.md). Same questions. Automated: 
 
 **4.7 rdfc2im BUILD.md** (the demo testbed), if you will do 5.5. Automated: none.
 
-| Test | 5.1.1 result | 6.0.0 result | Notes |
+| Test | 5.2.0 result | 6.0.0 result | Notes |
 |---|---|---|---|
 | 4.1 README, CONTRIBUTING | | | |
 | 4.2 BUILDING.md | | | |
@@ -582,7 +587,7 @@ unverified)*. Times are from the baselines and BUILD.md on warm caches; a first 
 Gradle, a few hundred MB of dependencies and Docker images, so expect it to be clearly slower
 *(first-run times unverified)*.
 
-**5.1 Toolchain.** As BUILDING.md says: JDK 17 (and JDK 8 for the 5.1.1 line), Python 3.10+, git,
+**5.1 Toolchain.** As BUILDING.md says: JDK 17 (and JDK 8 for the 5.2.0 line), Python 3.10+, git,
 PostgreSQL. `apt-get install openjdk-17-jdk openjdk-8-jdk-headless python3 python3-venv git postgresql`
 on Ubuntu *(JDK 8 package name on 24.04 unverified)*. CI uses PostgreSQL 14 and 16; the agents used 18.
 Automated: CI matrix (JDK 8/17 x Postgres 14/16).
@@ -593,7 +598,7 @@ then only TESTING.md "Running one build's tests locally": the `test` role, `inst
 `intermine` (6-9 minutes) and `parse_test_report.py`. See "no failures" from the report script; Checkstyle
 clean. Repeat on **PostgreSQL 14 and 16** if you can. Automated: CI and the gate (but never from a clean machine).
 
-**5.3 5.1.1 on JDK 8.** Same with `git clone -b release/5.1.1-candidate ...` and JDK 8 (Gradle 6.9.4 does
+**5.3 5.2.0 on JDK 8.** Same with `git clone -b release/5.2.0-candidate ...` and JDK 8 (Gradle 6.9.4 does
 not run on 17). Then 6.0.0 on JDK 8 too (it still works, with one Gradle deprecation notice).
 Automated: CI.
 
@@ -614,7 +619,7 @@ InterMine checkout (`--intermine-src <the clone from 5.2>`); with `--use-cached-
 CLI; `npm ci`, `clojure -T:build uber` (about 2 minutes warm), run `target/bluegenes.jar` against the mine
 from 5.5 (settings as in 0.2). Automated: BlueGenes CI `check` job.
 
-| Test | 5.1.1 result | 6.0.0 result | Notes |
+| Test | 5.2.0 result | 6.0.0 result | Notes |
 |---|---|---|---|
 | 5.1 Toolchain from the docs | | | |
 | 5.2 Build + tests, JDK 17, Postgres 14/16 | n/a | | |
@@ -637,7 +642,7 @@ local Maven repository (UPGRADING-build.md "Before you start"), and the HumanMin
 (`gmicklem/humanmine-bio-sources` `maint-2026`: `./gradlew publishToMavenLocal -x test`). After the release,
 skip that: `6.0.+` resolves from Central. Then in `gmicklem/humanmine` `maint-2026`: a
 `~/.intermine/humanmine.properties` with your database settings, empty databases, and UPGRADING-build.md
-"5.1.1 to 6.0.0" step 7 ("Check") and step 8 ("Look inside the war"):
+"5.2.0 to 6.0.0" step 7 ("Check") and step 8 ("Look inside the war"):
 ```bash
 ./gradlew --warning-mode all :dbmodel:tasks :webapp:tasks --dry-run   # configures, no deprecation
 ./gradlew --warning-mode all :dbmodel:buildDB
@@ -646,10 +651,10 @@ skip that: `6.0.+` resolves from Central. Then in `gmicklem/humanmine` `maint-20
 See: no deprecation from the mine's files; 132 jars in `WEB-INF/lib`, about 68.5 MB; the step-8 checks
 print what the guide says. Automated: agents ran exactly this (im-ee7 series), not from a clean machine.
 
-**6.2 A Gradle 4.9 mine on 5.1.1.** Take upstream `intermine/humanmine` `master` (Gradle 4.9,
-`imVersion=5.0.+`) and apply only UPGRADING-build.md "5.0.x or 5.1.0 to 5.1.1" (it stays on Gradle 4.9,
-or moves to 6.9.4); point it at the 5.1.1 artefacts (`mavenLocal` until 5.1.1 is published); `buildDB` and
-`war`. This is the promise of 5.1.1: an existing mine needs only a version bump plus the three edits.
+**6.2 A Gradle 4.9 mine on 5.2.0.** Take upstream `intermine/humanmine` `master` (Gradle 4.9,
+`imVersion=5.0.+`) and apply only UPGRADING-build.md "5.0.x, 5.1.0 or 5.1.1 to 5.2.0" (it stays on Gradle 4.9,
+or moves to 6.9.4); point it at the 5.2.0 artefacts (`mavenLocal` until 5.2.0 is published); `buildDB` and
+`war`. This is the promise of 5.2.0: an existing mine needs only a version bump plus the three edits.
 Automated: a smoke build of a copy of FlyMine on 6.9.4 (agents).
 
 **6.3 The bio-source forks' own tests.** In `repos/humanmine-bio-sources` and `repos/flymine-bio-sources`
@@ -676,10 +681,10 @@ Timing: minutes, not hours *(unverified)*. Automated: the demo testbed loads ten
 data from 6.4 in a Tomcat 9 (the testbed's `tomcat` image will do), then the home page, a GO term report
 page and a query. Automated: none for a real mine's war.
 
-| Test | 5.1.1 result | 6.0.0 result | Notes |
+| Test | 5.2.0 result | 6.0.0 result | Notes |
 |---|---|---|---|
 | 6.1 HumanMine buildDB + war on the 6.0 line | n/a | | |
-| 6.2 Gradle 4.9 mine on 5.1.1 | | n/a | |
+| 6.2 Gradle 4.9 mine on 5.2.0 | | n/a | |
 | 6.3 Bio-source forks' tests | n/a | | |
 | 6.4 Real load: so, go | | | |
 | 6.5 Deploy the war (optional) | | | |
@@ -689,7 +694,7 @@ page and a query. Automated: none for a real mine's war.
 ## 7. The two lines side by side
 
 Both stacks are built from the same cached RDF Portal data, so every count must be **identical** on
-5.1.1 and 6.0.0. The reference column was measured on **both** the published 5.0.8 stack and the 6.0.0
+5.2.0 and 6.0.0. The reference column was measured on **both** the published 5.0.8 stack and the 6.0.0
 stack on 16 Nov 2026 and was the same on both.
 
 ```bash
@@ -701,7 +706,7 @@ for v in 'Gene.primaryIdentifier Gene.pathways.identifier' 'Pathway.identifier P
   printf '%-55s %8s %8s\n' "$v" "$(cnt $M5 "<query model=\"genomic\" view=\"$v\"></query>")" "$(cnt $M6 "<query model=\"genomic\" view=\"$v\"></query>")"; done
 ```
 
-| Query | Reference (5.0.8 = 6.0.0, 16 Nov) | 5.1.1 | 6.0.0 |
+| Query | Reference (5.0.8 = 6.0.0, 16 Nov) | 5.2.0 | 6.0.0 |
 |---|---|---|---|
 | Gene | 113 | | |
 | Protein | 13,546 | | |
@@ -722,7 +727,7 @@ for v in 'Gene.primaryIdentifier Gene.pathways.identifier' 'Pathway.identifier P
 | search `CYP2D6` + facet organism H. sapiens | 9 on 6.0.0; **0 on 5.0.8** (the bug) | | |
 | templates / widgets | 9 / 5 | | |
 
-**7.1 Counts.** Fill the table. Any difference between 5.1.1 and 6.0.0 is a FAIL to investigate (first
+**7.1 Counts.** Fill the table. Any difference between 5.2.0 and 6.0.0 is a FAIL to investigate (first
 check that both stacks were built from the same cache: `full-build.sh` log). Automated: rdfc2im
 `test_gene_panel_is_panel_sized`, `test_pathways_have_protein_participants`, `test_genes_have_pathways`
 check shapes, not equality across lines.
@@ -736,7 +741,7 @@ for f in tab csv json xml; do
 diff <(curl -s "$M5/model") <(curl -s "$M6/model") && echo "model same"
 diff <(curl -s "$M5/templates?format=xml") <(curl -s "$M6/templates?format=xml") && echo "templates same"
 ```
-Expected: all "same". Expected differences elsewhere: `/version/intermine` (5.1.1 vs 6.0.0); possibly the
+Expected: all "same". Expected differences elsewhere: `/version/intermine` (5.2.0 vs 6.0.0); possibly the
 RDF output if the lines differ in RDF handling *(both carry the RDF fix; unverified that the output is
 identical)*. Automated: none across lines.
 
@@ -750,7 +755,7 @@ Production HumanMine answered `"5.0.8"` on 16 Nov 2026. See the same JSON keys f
 written for production works against the new versions).
 Automated: mine-tests runs the same service tests against public HumanMine and the demo mine.
 
-| Test | 5.1.1 result | 6.0.0 result | Notes |
+| Test | 5.2.0 result | 6.0.0 result | Notes |
 |---|---|---|---|
 | 7.1 Counts identical | | | |
 | 7.2 Same answers, model, templates | | | |
@@ -761,7 +766,7 @@ Automated: mine-tests runs the same service tests against public HumanMine and t
 ## 8. Known limitations: what not to expect from the demo mine
 
 From rdfc2im `BUILD.md` ("What the demo mine does not have") and what the tests skip. None of these is a
-bug of 5.1.1 or 6.0.0; mark such tests N/A, not FAIL.
+bug of 5.2.0 or 6.0.0; mark such tests N/A, not FAIL.
 
 - **113 genes, one organism.** A food/drug-metabolism panel, not the genome: enrichment p-values and
   population counts (110) are not biologically meaningful; there is nothing from other organisms, so no
@@ -789,7 +794,7 @@ bug of 5.1.1 or 6.0.0; mark such tests N/A, not FAIL.
 - The stacks' own BlueGenes on 5000/15000 is the released 1.4.5 and still loads scripts from dead or
   third-party CDNs: test the new BlueGenes on 5001/15001.
 
-| Check | 5.1.1 result | 6.0.0 result | Notes |
+| Check | 5.2.0 result | 6.0.0 result | Notes |
 |---|---|---|---|
 | 8.1 Read this section before section 1 | | | |
 | 8.2 Every N/A in sections 1-7 is one of the items above | | | |

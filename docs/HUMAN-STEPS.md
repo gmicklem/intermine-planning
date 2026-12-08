@@ -17,10 +17,10 @@ After the three releases the agents switch bluegenes `deps.edn` back to `:mvn/ve
 coordinates and delete the CI git-dependency workaround (`.github/workflows/ci.yml` lines
 179-188, `build.clj` lines 206-228).
 
-## 2. Publish InterMine 5.1.1 to Maven Central (im-89g.7, P1)
+## 2. Publish InterMine 5.2.0 to Maven Central (im-89g.7, P1)
 
-Branch `release/5.1.1-candidate` on gmicklem/intermine (e83e063594), CI green on that head (16 Nov 21:00 UTC); previous head b9355b129e green); RELEASE_NOTES carries the 5.1.1 entry
-Gradle 6.9.4 line with the Tier 1 security fixes and the bug-fix backports listed as items 1-22 of RELEASING.md's 5.1.1 changes; it
+Branch `release/5.2.0-candidate` on gmicklem/intermine (e83e063594), CI green on that head (16 Nov 21:00 UTC); previous head b9355b129e green); RELEASE_NOTES carries the 5.2.0 entry
+Gradle 6.9.4 line with the Tier 1 security fixes and the bug-fix backports listed as items 1-22 of RELEASING.md's 5.2.0 changes; it
 loads and runs in a Gradle 4.9 mine. OSSRH is dead, so publishing goes through the Central
 Portal:
 
@@ -42,7 +42,7 @@ code-generation templates) and im-tables are now bugs im-jqz.43 and im-7os.42, n
 
 - intermineorg/rdfc2im: `maint/im-ore.1-intermine-src` (pushed to gmicklem/rdfc2im) adds
   `--intermine-src DIR` and `--stack-name` so the demo mine builds from a local InterMine
-  checkout (5.1.1 and 6.0 lines, 9b0f6be); `maint/im-rkn.5-testbed-baseline` holds the baseline fixes. BUILD.md documents both.
+  checkout (5.2.0 and 6.0 lines, 9b0f6be); `maint/im-rkn.5-testbed-baseline` holds the baseline fixes. BUILD.md documents both.
 - intermineorg/mine-tests: `maint-2026` (pushed to gmicklem/mine-tests) adds the
   `[mines.local]` entry, capability flags and `MINE_TESTS_BROWSER_PATH`.
 

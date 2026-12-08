@@ -6,7 +6,7 @@ model column). Commits come from the integration branches of every repository, b
 non-merge commits (what the workers wrote) and merge commits (the orchestrator's gated merges) are
 counted separately. The branch list is the one scripts/plot-commits.py uses; keep the two in step.
 The planning repository is left out (its commits are status bookkeeping), and so is
-release/5.1.1-candidate (cherry-picks of maint-2026 commits).
+release/5.2.0-candidate (cherry-picks of maint-2026 commits).
 
   python3 -I scripts/statistics.py [--planning DIR] [--since 2026-11-14T22:00:00Z]
 """

@@ -35,7 +35,7 @@ Related: [00-overview.md](00-overview.md) (master plan), [10-intermine-backend.m
 - **Sun**: B2/B3 (Gradle 8), B4 (JDK 17), the remaining C, F (Cypress migration), and G (testbed consuming local artefacts).
 - **Mon until 23:00**: stabilise; full gates on `maint-2026` for both repos; the deployer migration guide (B5); and `status/sprint-report.md` with a per-model token/time/outcome table and recommendations for next month.
 
-Realism note: B1-B3 together are the critical path and the largest single risk. If B2 proves slow, the fallback that still helps deployers is Gradle 6.9.4 plus Tier 1 dependency bumps plus modern CI, shipped as 5.1.1, with Gradle 8 / JDK 17 as 6.0 (see [10-intermine-backend.md](10-intermine-backend.md)).
+Realism note: B1-B3 together are the critical path and the largest single risk. If B2 proves slow, the fallback that still helps deployers is Gradle 6.9.4 plus Tier 1 dependency bumps plus modern CI, shipped as 5.2.0, with Gradle 8 / JDK 17 as 6.0 (see [10-intermine-backend.md](10-intermine-backend.md)).
 
 ## Workstream I. Planning repo, beads, dashboard
 
@@ -53,5 +53,5 @@ Realism note: B1-B3 together are the critical path and the largest single risk. 
 - All GitHub work under `gmicklem/*`; planning repo `gmicklem/intermine-planning`; non-default branches pushed to `gmicklem/intermine`.
 - Cloning the BlueGenes sibling repos and installing the beads/dolt tooling: approved.
 - Public HumanMine/FlyMine read-only for tests: approved.
-- Breaking changes for deployers are acceptable once Tier 1 security plus Gradle 6.9.4 is landable as a non-breaking 5.1.1.
+- Breaking changes for deployers are acceptable once Tier 1 security plus Gradle 6.9.4 is landable as a non-breaking 5.2.0.
 - Dependency hygiene rules in 5b (weak-dependency removal, replacement vetting log, reduced explicit `dependsOn`); see [10-intermine-backend.md](10-intermine-backend.md).

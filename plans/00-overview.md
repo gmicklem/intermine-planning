@@ -12,7 +12,7 @@ The grant application (APP77434, "Scaling InterMine and AllianceMine") sets the 
 
 ## Key findings that shape the plan
 
-**intermine** (`repos/intermine`, branch `dev`, HEAD 77cf7068da, 5.1.1 never released, last release 5.1.0 Aug 2022):
+**intermine** (`repos/intermine`, branch `dev`, HEAD 77cf7068da, 5.1.1 never released, last release 5.1.0 Aug 2022; state on 15 Nov 2026. Since 8 Dec 2026 InterMine 5.1.1 is the published security release, and the maintenance release that this plan first called 5.1.1 is 5.2.0):
 - Seven separate Gradle builds (`plugin/`, `intermine/`, `bio/`, `bio/sources/`, `bio/postprocess/`, `bio/postprocess-test/`, `testmine/`) wired together through local ivy dirs and a generated `gradle.properties` (`config/lib/install_intermine.py`). Wrapper is Gradle **4.9**, not committed.
 - Gradle 7+ removes what the build relies on: `compile` (321 lines/92 files), `testCompile`, `runtime`, `maven` plugin + `uploadArchives` (5 files), and the custom Groovy plugin `plugin/src/main/groovy/org/intermine/plugin/**` calls `configurations.getByName("compile")` ~30 times. The plugin is also what every deployer's mine build uses (humanmine/flymine `gradle.properties` pin `imVersion=5.0.+`).
 - Ancient deps: Struts 1.3.10 (170 Java files, 207 JSPs), log4j-1.x API via reload4j (351 files), Lucene 3.0.2 + solrj 8.11.4, Jackson 2.2.3, commons-collections 3.2, commons-fileupload 1.2.2, commons-httpclient 3.0, Postgres JDBC 42.2.2, JUnit 4.8.2 (221 files on JUnit 3 API), bcprov 1.50, DWR 2.0.1. javax.* namespace throughout, Tomcat 9 runtime (no Jakarta migration yet).
@@ -75,7 +75,7 @@ Each is a beads epic; bullets become issues. Order within the sprint is in the s
 **D. intermine CI and release**
 - GitHub Actions: `pull_request` trigger, `setup-java@v4` matrix {8 (until B4), 17, 21} x postgres {14, 16}, Gradle cache, concurrency groups; migrate `speed-up-solr-in-workflow` branch ideas (Docker Solr).
 - `.github/dependabot.yml` for gradle, github-actions.
-- Publishing: `maven-publish` + Central Portal plugin, signing via env; document release steps (`docs/RELEASING.md`). Actual 5.1.1/6.0.0 release is a human step with Sonatype credentials.
+- Publishing: `maven-publish` + Central Portal plugin, signing via env; document release steps (`docs/RELEASING.md`). Actual 5.2.0/6.0.0 release is a human step with Sonatype credentials.
 - Fix PR template, CONTRIBUTING.md (link to guide, branch rules), README badges.
 
 **E. BlueGenes toolchain**
@@ -120,7 +120,7 @@ Each is a beads epic; bullets become issues. Order within the sprint is in the s
 - **Sun**: B2/B3 (Gradle 8), B4 (JDK 17), remaining C, F (Cypress migration), G (testbed consuming local artefacts).
 - **Mon until 23:00**: stabilise, full gates on `maint-2026` for both repos, deployer migration guide (B5), `status/sprint-report.md` with per-model token/time/outcome table and recommendations for next month.
 
-Realism note: B1-B3 together are the critical path and the largest single risk. If B2 proves slow, the fallback that still helps deployers is: Gradle 6.9.4 + Tier 1 dependency bumps + modern CI, shipped as 5.1.1, with Gradle 8/JDK 17 as 6.0.
+Realism note: B1-B3 together are the critical path and the largest single risk. If B2 proves slow, the fallback that still helps deployers is: Gradle 6.9.4 + Tier 1 dependency bumps + modern CI, shipped as 5.2.0, with Gradle 8/JDK 17 as 6.0.
 
 ## Actions needed from Gos on the host
 
@@ -139,7 +139,7 @@ Realism note: B1-B3 together are the critical path and the largest single risk. 
 - All GitHub work under `gmicklem/*`; planning repo `gmicklem/intermine-planning`; non-default branches pushed to `gmicklem/intermine`.
 - Cloning BlueGenes sibling repos and installing beads/dolt tooling: approved.
 - Public HumanMine/FlyMine read-only for tests: approved.
-- Breaking changes for deployers acceptable once Tier 1 security + Gradle 6.9.4 is landable as a non-breaking 5.1.1.
+- Breaking changes for deployers acceptable once Tier 1 security + Gradle 6.9.4 is landable as a non-breaking 5.2.0.
 - Dependency hygiene rules in 5b (weak-dependency removal, replacement vetting log, reduce explicit `dependsOn`).
 
 ## Verification

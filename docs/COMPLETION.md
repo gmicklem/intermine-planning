@@ -1,7 +1,7 @@
 # Completing the 2026 maintenance work: gates, releases and upstream pull requests
 
 For Gos. This is the ordered list of everything between "the integration branches are green" and
-"InterMine 5.1.1 and 6.0.0, the BlueGenes libraries and BlueGenes are released and merged upstream".
+"InterMine 5.2.0 and 6.0.0, the BlueGenes libraries and BlueGenes are released and merged upstream".
 Work through it top to bottom. Each item says **what**, **who** (Gos, Agent = the orchestrator or a
 worker it starts, Expert = an outside InterMine/ClojureScript developer), **needs** (what must be done
 first), the **commands**, how to **check** it worked and how to **undo** it.
@@ -13,8 +13,18 @@ GitHub. Anything not checked is marked *(unverified)*. Companion documents:
 - [EXPERT_TO_CHECK.md](EXPERT_TO_CHECK.md): the technical review queue.
 - [HUMAN-STEPS.md](HUMAN-STEPS.md): the short list of things only you can do (this file is the long form).
 - [RELEASING-siblings.md](RELEASING-siblings.md): the Clojars steps for imcljs, im-tables, tool store.
-- intermine `docs/RELEASING.md` (on both branches; the 5.1.1 copy has the "5.1.1 changes" list),
+- intermine `docs/RELEASING.md` (on both branches; the 5.2.0 copy has the "5.2.0 changes" list),
   `docs/UPGRADING-build.md` (deployer migration guide), `docs/BUILDING.md`, `docs/TESTING.md`.
+
+**Release numbering (changed 8 Dec 2026).** InterMine 5.1.1 and 5.0.9 are security releases, published
+on Maven Central on 8 December 2026: 5.1.0 and 5.0.8 plus two security fixes (advisories
+GHSA-qwg8-vp66-4q94 and GHSA-vmm3-v783-wgpg). The maintenance release on the Gradle 6.9.4 line, which
+this repository called 5.1.1 until then, is now **5.2.0**; its branch on gmicklem/intermine is
+`release/5.2.0-candidate` (the old name `release/5.1.1-candidate` no longer exists on the fork).
+**6.0.0** is still `maint-2026`. Both maintenance lines contain the two security fixes. The release
+sequence is: 5.1.1 and 5.0.9 (done), then 5.2.0 (section 4), then 6.0.0 (section 5). Facts dated
+16 Nov below (heads, counts, CI results) were read when the line was still called 5.1.1 and have not
+been read again.
 
 Nothing here is urgent. If a step does not do what it says, stop and ask the orchestrator; every step
 before a Maven Central "Publish" or a pushed tag can be undone.
@@ -109,7 +119,7 @@ already pushed to its `gmicklem/*` fork at the same head, and none is behind its
 | Repo | Integration branch (on the gmicklem fork) | Head | CI on that head | Over upstream | What it is, in one line |
 |---|---|---|---|---|---|
 | intermine, 6.0.0 line | `maint-2026` | `5351d0c301` | InterMine CI and Checkstyle running (dispatched 18:00); previous head `dab8b39d01` green | 278 (212) over intermine/intermine `dev` `787f779b7a` | Gradle 8.14.6, build on JDK 17 (8 and 21 work), version 6.0.0 in one catalog entry, Tier 1 security bumps, Byte Buddy for cglib, own DDL generator for Torque, commons-lang3 only, Central Portal publishing, new CI, webapp/API bug fixes |
-| intermine, 5.1.1 line | `release/5.1.1-candidate` | `b9355b129e` | both green (16:29) | 100 (87) | Gradle 6.9.4, JDK 8, Tier 1 security fixes and the 22 items of "5.1.1 changes" in its RELEASING.md; its plugin still runs in Gradle 4.9 mines |
+| intermine, 5.2.0 line | `release/5.2.0-candidate` | `b9355b129e` | both green (16:29) | 100 (87) | Gradle 6.9.4, JDK 8, Tier 1 security fixes and the 22 items of "5.2.0 changes" in its RELEASING.md; its plugin still runs in Gradle 4.9 mines |
 | bluegenes | `maint-2026` | `38260724` | CI green (17:09); Nightly Cypress last green at `31b3d59a`, 20 commits older | 142 (119) over intermine/bluegenes `dev` `9f340692` | shadow-cljs + deps.edn, React 18 / reagent 1.2 / re-frame 1.4, Node 22, Cypress 13, GitHub Actions CI and nightly end-to-end run, keystroke patch, list-save fix; version `1.5.0-SNAPSHOT`; siblings as git dependencies |
 | imcljs | `maint-2026` | `d96a3eb` | no CI on the fork (CircleCI config only); local gate | 12 (10) over `dev` `920f7180` | deps.edn/tools.build, list save from results fixed; `1.7.0-SNAPSHOT` |
 | im-tables-3 | `maint-2026` | `1be6530` | as imcljs | 40 (30) over `dev` `b972ded2` | deps.edn, filter/dropdown/toolbar fixes, code export without cdn.intermine.org; `0.16.0-SNAPSHOT` |
@@ -126,13 +136,14 @@ Notes:
 
 - **Upstream intermine `dev` moved on 11 Nov**: `787f779b7a` adds two commits (a README update of the
   mine list by the intermineorg account) that neither of our intermine branches has. A trial merge
-  (`git merge-tree`) shows both `release/5.1.1-candidate` and `maint-2026` merge into it **without
+  (`git merge-tree`) shows both `release/5.2.0-candidate` and `maint-2026` merge into it **without
   conflicts**. The local `origin/dev` ref in the sandbox is stale (`77cf7068da`): fetch before counting.
-- **`release/5.1.1-candidate` and `maint-2026` conflict with each other in about 34 files** (the 5.1.1
-  fixes are backports, not identical commits). This matters only after 5.1.1 is merged into upstream
+- **`release/5.2.0-candidate` and `maint-2026` conflict with each other in about 34 files** (the 5.2.0
+  fixes are backports, not identical commits). This matters only after 5.2.0 is merged into upstream
   `dev`; step 5.1 deals with it.
 - Last releases: intermine `intermine-5.1.0` (26 Aug 2022, annotated tag on `master`, message
-  "InterMine 5.1.0", GitHub release "InterMine 5.1.0 (RDF & SPARQL)"); BlueGenes `v1.4.5`; Clojars
+  "InterMine 5.1.0", GitHub release "InterMine 5.1.0 (RDF & SPARQL)"; since 8 Dec 2026 also the
+  security releases 5.1.1 and 5.0.9); BlueGenes `v1.4.5`; Clojars
   has bluegenes 1.4.5, imcljs 1.6.0, im-tables 0.15.0, bluegenes-tool-store 0.2.3.
 - Every gmicklem fork's default branch is `maint-2026` (since 17 Nov; rdfc2im stays on `main`), see the addendum at the end.
 - The demo testbed: default stack (`:8090` mine, `:5000` BlueGenes) runs the **published 5.0.8**
@@ -148,7 +159,7 @@ Nothing is tagged until every box in this section is ticked. The agent steps are
 what "the orchestrator ran the gates" means.
 
 - [ ] **2.1 Freeze.** Who: Agent. Needs: the open beads that are meant for this release merged (or
-  deferred in writing). What: stop merging into `maint-2026` and `release/5.1.1-candidate` in every repo;
+  deferred in writing). What: stop merging into `maint-2026` and `release/5.2.0-candidate` in every repo;
   record the frozen heads in `status/LOG.md` as "Freeze" with one line per repo (same columns as the table
   in section 1). Any later change goes through a task branch, a full gate and a new LOG line. Check:
   `git -C <repo> rev-parse --short fork/maint-2026` equals the LOG line. Undo: lift the freeze in a new
@@ -165,7 +176,7 @@ what "the orchestrator ran the gates" means.
   scripts/gate-intermine.sh /Users/gos/claude_projects/update_intermine_planning/worktrees/intermine/merge-maint-2026
   export GATE_JAVA_HOME=/usr/lib/jvm/java-8-openjdk-arm64
   scripts/gate-intermine.sh /Users/gos/claude_projects/update_intermine_planning/worktrees/intermine/merge-maint-2026
-  # 5.1.1 line on JDK 8 (its Gradle 6.9.4 does not run on 17), in a detached worktree at the frozen head
+  # 5.2.0 line on JDK 8 (its Gradle 6.9.4 does not run on 17), in a detached worktree at the frozen head
   git -C /Users/gos/claude_projects/update_intermine_planning/repos/intermine worktree add --detach /Users/gos/claude_projects/update_intermine_planning/worktrees/intermine/freeze-511 b9355b129e
   eval "$(scripts/im-testenv.sh freeze-511 create --src /Users/gos/claude_projects/update_intermine_planning/worktrees/intermine/freeze-511)"
   export GATE_CLEAN=1 GATE_JAVA_HOME=/usr/lib/jvm/java-8-openjdk-arm64
@@ -179,7 +190,7 @@ what "the orchestrator ran the gates" means.
 - [ ] **2.3 CI on GitHub for the frozen heads.** Who: Agent. CI on `gmicklem/intermine` does not start on
   push from the sandbox, so dispatch it:
   ```bash
-  for b in maint-2026 release/5.1.1-candidate; do for w in im-build.yml checkstyle.yml; do
+  for b in maint-2026 release/5.2.0-candidate; do for w in im-build.yml checkstyle.yml; do
     gh workflow run $w --repo gmicklem/intermine --ref $b; done; done
   gh run list --repo gmicklem/intermine -L 8      # wait for 4 x "completed success"
   ```
@@ -205,7 +216,7 @@ what "the orchestrator ran the gates" means.
   results in a LOG line.
 
 - [ ] **2.6 Testbed rebuilds of both lines, side by side.** Who: Agent. Needs: 2.2 green. The default
-  stack (`:8090`/`:5000`) is rebuilt from the 5.1.1 candidate, the `ut` stack (`:18090`/`:15000`) from
+  stack (`:8090`/`:5000`) is rebuilt from the 5.2.0 candidate, the `ut` stack (`:18090`/`:15000`) from
   `maint-2026`; same cached data, so the two mines must hold identical data. The stacks run one at a time
   (about 9 GB peak each); run with the per-stack `TRIAL_HOME`/`HOME`/`RDFC2IM_DATA_ROOT` the orchestrator
   already uses for `ut` (rdfc2im `BUILD.md`, "A second stack").
@@ -218,13 +229,13 @@ what "the orchestrator ran the gates" means.
   export MINE_BASE=http://localhost:18090/humanmine SOLR_BASE=http://localhost:18983
   make test-live
   cd /Users/gos/claude_projects/update_intermine_planning/repos/mine-tests
-  /home/agent/venvs/mine-tests/bin/python -m pytest --mine local tests/service          # default stack (5.1.1)
+  /home/agent/venvs/mine-tests/bin/python -m pytest --mine local tests/service          # default stack (5.2.0)
   export MINE_TESTS_LOCAL_URL=http://localhost:15000 MINE_TESTS_LOCAL_SERVICE_URL=http://localhost:18090/humanmine/service
   /home/agent/venvs/mine-tests/bin/python -m pytest --mine local tests/service          # ut stack (6.0.0)
   ```
-  Check: `curl -s localhost:8090/humanmine/service/version/intermine` prints `"5.1.1"` and
+  Check: `curl -s localhost:8090/humanmine/service/version/intermine` prints `"5.2.0"` and
   `curl -s localhost:18090/humanmine/service/version/intermine` prints `"6.0.0"` (checked on the `ut`
-  stack at 18:30 UTC; the 5.1.1 string is unverified, the published 5.0.8 printed "5.0.8"); `make test-live` 20/20 on both; mine-tests failures only the known
+  stack at 18:30 UTC; the 5.2.0 string is unverified, the published 5.0.8 printed "5.0.8"); `make test-live` 20/20 on both; mine-tests failures only the known
   CDN/favicon ones listed in its README. About 10 minutes per stack with warm caches.
 
 - [ ] **2.7 Bundle rehearsal (the Central bundle has never been uploaded).** Who: Agent. In a scratch
@@ -240,11 +251,11 @@ what "the orchestrator ran the gates" means.
   on `:5001`/`:15001` (HUMAN_TESTING.md section 0). Work through [HUMAN_TESTING.md](HUMAN_TESTING.md),
   filling in its tables. **Pass rule:** no FAIL in sections 1-3 and 7 for the line being released, or
   each FAIL has a bead that is either fixed (then the affected gate in 2.2-2.6 is re-run) or accepted by
-  you in writing as a known issue for the release notes. Sections 4-6 may be finished after 5.1.1, but
+  you in writing as a known issue for the release notes. Sections 4-6 may be finished after 5.2.0, but
   before 6.0.0. Commit the filled-in file (the agent can do it for you).
 
 - [ ] **2.9 Go / no-go.** Who: **Gos**. Write one line in `status/LOG.md` (or tell the orchestrator):
-  "Go 5.1.1 at b9355b129e" (and later "Go 6.0.0 at <sha>"). Undo: a "No-go" line.
+  "Go 5.2.0 at b9355b129e" (and later "Go 6.0.0 at <sha>"). Undo: a "No-go" line.
 
 ---
 
@@ -255,10 +266,10 @@ a second opinion from someone who knows InterMine's history, not a blocker that 
 
 | # | Item | Lines affected | Hit by | Must be reviewed before | Reversion (from the entry) |
 |---|---|---|---|---|---|
-| 1 | KeySigner: hand-written X.509 writer replaces Bouncy Castle | 5.1.1 and 6.0.0 | mines with `security.publickey.*` (JWT keys); not HumanMine/FlyMine | 5.1.1 tag, ideally; low risk | restore bcprov at a current version + revert `KeySigner` (one dependency line plus a small revert) |
+| 1 | KeySigner: hand-written X.509 writer replaces Bouncy Castle | 5.2.0 and 6.0.0 | mines with `security.publickey.*` (JWT keys); not HumanMine/FlyMine | 5.2.0 tag, ideally; low risk | restore bcprov at a current version + revert `KeySigner` (one dependency line plus a small revert) |
 | 2 | BlueGenes reagent input monkey-patch (`a2894c0d`) | BlueGenes 1.5.0 | every text input | BlueGenes PR merge (6.7) | revert `a2894c0d` and use uncontrolled inputs instead (larger change) |
 | 3 | Byte Buddy replaces cglib (`fb900f033f`, `f7dfc76a7b`) | 6.0.0 | multi-class objects (`DynamicBean`) | 6.0.0 tag | `git revert f7dfc76a7b fb900f033f` and restore the cglib dependency |
-| 4 | bio-source POMs: most dependencies in runtime scope | 5.1.1 and 6.0.0 | deployers compiling against bio-source jars | 5.1.1 tag, ideally | `implementation` -> `api` in `bio/sources/build.gradle` and `bio/postprocess/build.gradle`; check the POMs show `compile` |
+| 4 | bio-source POMs: most dependencies in runtime scope | 5.2.0 and 6.0.0 | deployers compiling against bio-source jars | 5.2.0 tag, ideally | `implementation` -> `api` in `bio/sources/build.gradle` and `bio/postprocess/build.gradle`; check the POMs show `compile` |
 | 5 | chado-db `SequenceProcessor` always-true comparison kept | both (unchanged behaviour) | chado loads (FlyMine-style) | nothing (behaviour unchanged) | none needed; the fix, if wanted, is `!Objects.equals(currentFeatureId, featureId)` |
 | 6 | Own DDL generator replaces Torque/velocity (`e16f6f194d`, `a554fdc28b`) | 6.0.0 | every `buildDB` | 6.0.0 tag | `git revert a554fdc28b e16f6f194d` |
 
@@ -275,17 +286,17 @@ a second opinion from someone who knows InterMine's history, not a blocker that 
   (section 7) so their comments land where the code is.
 - [ ] **3.3 Act on the verdicts.** Who: Agent (a task branch per change, full gate, then the testbed),
   Gos decides. A verdict "revert" before a release means the reversion above on a task branch, gated,
-  merged, then 2.2-2.6 again for that line. After a release it means a patch release (5.1.2 / 6.0.1).
+  merged, then 2.2-2.6 again for that line. After a release it means a patch release (5.2.1 / 6.0.1).
   Move each checked item to the bottom of EXPERT_TO_CHECK.md with the reviewer's verdict and date.
 
 ---
 
-## 4. Release InterMine 5.1.1 (from `release/5.1.1-candidate`)
+## 4. Release InterMine 5.2.0 (from `release/5.2.0-candidate`)
 
 The InterMine guide's release process: the release manager merges `dev` into `master`, tags that merge
 with the version and publishes release notes on the Releases page (section 7.1). As admin of
-`intermine/intermine` you are the release manager. So: 5.1.1 goes into `dev` by pull request, `dev`
-into `master` by pull request, and the tag `intermine-5.1.1` goes on the `master` merge commit, which
+`intermine/intermine` you are the release manager. So: 5.2.0 goes into `dev` by pull request, `dev`
+into `master` by pull request, and the tag `intermine-5.2.0` goes on the `master` merge commit, which
 is what gets built and published.
 
 ### One-time setup (start these now: they may take days)
@@ -310,7 +321,7 @@ is what gets built and published.
   ```
   Check: `curl -s "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x<KEYID>" | head -1` prints
   `-----BEGIN PGP PUBLIC KEY BLOCK-----`. Undo: `gpg --delete-secret-and-public-key <KEYID>` (before use).
-- [ ] **4.4 A machine to release from.** Who: **Gos**. You need JDK 8 (for 5.1.1; its Gradle 6.9.4 does
+- [ ] **4.4 A machine to release from.** Who: **Gos**. You need JDK 8 (for 5.2.0; its Gradle 6.9.4 does
   not run on 17), JDK 17 (for 6.0.0), git, curl, unzip, Python 3.10+, gpg. Two options:
   (a) your Mac: Temurin 17 from adoptium.net; for JDK 8 on Apple silicon, Azul Zulu 8 has an arm64 build
   *(unverified)*; or (b) the sandbox, which has `/usr/lib/jvm/java-8-openjdk-arm64` and
@@ -319,18 +330,19 @@ is what gets built and published.
 
 ### The release
 
-- [ ] **4.5 Prepare the release branch.** Who: Agent. Needs: 2.9 "Go 5.1.1". On
-  `release/5.1.1-candidate`: add the `InterMine 5.1.1 (<month> 2026)` section at the top of
-  `RELEASE_NOTES` (the file still starts with 5.1.0; same format: one line per change, from the 22 items
-  of "5.1.1 changes" in its `docs/RELEASING.md`), gate, push to `fork`. Draft the PR text from the
-  template in 7.4 into `docs/drafts/pr-intermine-5.1.1.md` in this repo. Check: `git -C <worktree> show
+- [ ] **4.5 Prepare the release branch.** Who: Agent. Needs: 2.9 "Go 5.2.0". On
+  `release/5.2.0-candidate`: add the `InterMine 5.2.0 (<month> 2026)` section at the top of
+  `RELEASE_NOTES` (on 8 Dec the branch has an "InterMine 5.2.0 (unreleased)" entry above the 5.1.1
+  security entry: give it its date; same format: one line per change, from the 22 items
+  of "5.2.0 changes" in its `docs/RELEASING.md`), gate, push to `fork`. Draft the PR text from the
+  template in 7.4 into `docs/drafts/pr-intermine-5.2.0.md` in this repo. Check: `git -C <worktree> show
   HEAD:RELEASE_NOTES | head -12`.
-- [ ] **4.6 Pull request 5.1.1 -> intermine `dev`.** Who: **Gos**.
+- [ ] **4.6 Pull request 5.2.0 -> intermine `dev`.** Who: **Gos**.
   ```bash
   gh api user -q .login        # gmicklem
-  gh pr create --repo intermine/intermine --base dev --head gmicklem:release/5.1.1-candidate \
-    --title "InterMine 5.1.1: Gradle 6.9.4, security fixes and bug fixes" \
-    --body-file /Users/gos/claude_projects/update_intermine_planning/repos/intermine-planning/docs/drafts/pr-intermine-5.1.1.md
+  gh pr create --repo intermine/intermine --base dev --head gmicklem:release/5.2.0-candidate \
+    --title "InterMine 5.2.0: Gradle 6.9.4, security fixes and bug fixes" \
+    --body-file /Users/gos/claude_projects/update_intermine_planning/repos/intermine-planning/docs/drafts/pr-intermine-5.2.0.md
   ```
   Check: the PR page shows "Able to merge", both checks ("InterMine CI", "Checkstyle") green (they run in
   `intermine/intermine`'s Actions; the PR diff is large, about 126,000 added lines, mostly the vendored
@@ -338,12 +350,12 @@ is what gets built and published.
 - [ ] **4.7 Merge it.** Who: **Gos**, after any reviewer comments. On the PR page choose **"Create a merge
   commit"** in the merge button's menu, or `gh pr merge <n> --repo intermine/intermine --merge`.
   Check: `git ls-remote https://github.com/intermine/intermine refs/heads/dev` shows a new sha whose
-  commit is "Merge pull request #<n> from gmicklem/release/5.1.1-candidate". Undo: the PR's "Revert"
+  commit is "Merge pull request #<n> from gmicklem/release/5.2.0-candidate". Undo: the PR's "Revert"
   button.
 - [ ] **4.8 `dev` -> `master`.** Who: **Gos**.
   ```bash
-  gh pr create --repo intermine/intermine --base master --head dev --title "Release InterMine 5.1.1" \
-    --body "Release 5.1.1: merges dev into master (contribution guide, Release Process)."
+  gh pr create --repo intermine/intermine --base master --head dev --title "Release InterMine 5.2.0" \
+    --body "Release 5.2.0: merges dev into master (contribution guide, Release Process)."
   gh pr merge <n> --repo intermine/intermine --merge
   ```
   Check: `git ls-remote https://github.com/intermine/intermine refs/heads/master` changed; then the
@@ -351,10 +363,10 @@ is what gets built and published.
 - [ ] **4.9 Tag, build, upload, publish, push the tag.** Who: **Gos**. Needs: 4.1-4.4, 4.8 gate green.
   ```bash
   mkdir -p ~/intermine-release && cd ~/intermine-release
-  git clone https://github.com/intermine/intermine.git intermine-5.1.1 && cd intermine-5.1.1
+  git clone https://github.com/intermine/intermine.git intermine-5.2.0 && cd intermine-5.2.0
   git checkout master && git status && git log --oneline -3     # top: "Merge pull request #<n> from intermine/dev"
-  git tag -a intermine-5.1.1 -m "InterMine 5.1.1"               # local only for now
-  git describe --exact-match                                    # prints intermine-5.1.1
+  git tag -a intermine-5.2.0 -m "InterMine 5.2.0"               # local only for now
+  git describe --exact-match                                    # prints intermine-5.2.0
   export JAVA_HOME=<JDK 8 home> PATH=<JDK 8 home>/bin:$PATH; java -version   # 1.8
   export LANG=C.UTF-8 LC_ALL=C.UTF-8 PSQL_HOST=localhost PSQL_USER=test PSQL_PWD=test
   export SIGNING_KEY="$(gpg --armor --export-secret-keys <KEYID>)" SIGNING_PASSWORD='<passphrase>'
@@ -372,18 +384,18 @@ is what gets built and published.
            bio/postprocess/build/central-bundle/bio-postprocess-bundle.zip; do
     n=$(basename "$z" .zip)
     curl --fail-with-body -sS -X POST -H "Authorization: Bearer $TOKEN" -F "bundle=@$z" \
-      "https://central.sonatype.com/api/v1/publisher/upload?name=$n-5.1.1&publishingType=USER_MANAGED"
+      "https://central.sonatype.com/api/v1/publisher/upload?name=$n-5.2.0&publishingType=USER_MANAGED"
     echo "  <- deployment id for $n"; done
   ```
   Wait until https://central.sonatype.com/publishing/deployments shows **all five VALIDATED**. Only then
   press Publish on each of the five (one after the other, within a few minutes). **Publishing cannot be
   undone.** Then:
   ```bash
-  git push origin intermine-5.1.1          # origin of this clone is intermine/intermine
+  git push origin intermine-5.2.0          # origin of this clone is intermine/intermine
   ```
-  Check: after up to an hour `https://repo1.maven.org/maven2/org/intermine/plugin/5.1.1/` and
-  `.../intermine-webapp/5.1.1/` list the war, `-classes`, `-sources`, `-javadoc`, POM and `.asc` files.
-  Undo before Publish: drop the deployments in the Portal and `git tag -d intermine-5.1.1`. After
+  Check: after up to an hour `https://repo1.maven.org/maven2/org/intermine/plugin/5.2.0/` and
+  `.../intermine-webapp/5.2.0/` list the war, `-classes`, `-sources`, `-javadoc`, POM and `.asc` files.
+  Undo before Publish: drop the deployments in the Portal and `git tag -d intermine-5.2.0`. After
   Publish: none (a fix is 5.1.2).
 
   **If the upload or validation fails** (nothing is public until you press Publish):
@@ -394,36 +406,36 @@ is what gets built and published.
   | Deployment FAILED: "Namespace not verified" | 4.1 not done | 4.1, then upload again |
   | FAILED: invalid signature / public key not found | key not on a keyserver yet, or keys.openpgp.org identity not confirmed | 4.3 check, wait 15 minutes, drop and upload again |
   | FAILED: missing checksum or signature | bundle not made by `centralBundle`, or edited by hand | rebuild with the loop above |
-  | FAILED: POM missing name/description/url/licence/developers/scm, or missing javadoc/sources | publishing configuration (`config/gradle/publishing.gradle`) | drop all five; Agent fixes it on a branch; a new PR to `dev`, `dev` -> `master`, delete the local tag (`git tag -d intermine-5.1.1`) and restart 4.9 on the new `master` |
+  | FAILED: POM missing name/description/url/licence/developers/scm, or missing javadoc/sources | publishing configuration (`config/gradle/publishing.gradle`) | drop all five; Agent fixes it on a branch; a new PR to `dev`, `dev` -> `master`, delete the local tag (`git tag -d intermine-5.2.0`) and restart 4.9 on the new `master` |
   | Four VALIDATED, one FAILED | any of the above for that bundle | do **not** publish the four; drop all five, fix, upload all five again |
   | Stuck in VALIDATING for over an hour | Portal side | wait; then Central support *(contact route unverified)* |
   | `centralBundle` stops: "needs the armoured PGP private key" / "No signatory" | `SIGNING_KEY` empty, wrong passphrase, or a subkey needs `SIGNING_KEY_ID` | RELEASING.md "Troubleshooting" |
 
 - [ ] **4.10 GitHub release and README badge.** Who: **Gos** (release), Agent (badge PR). Release:
-  https://github.com/intermine/intermine/releases/new, tag `intermine-5.1.1`, title "InterMine 5.1.1",
-  body: the `RELEASE_NOTES` 5.1.1 section plus a link to `docs/UPGRADING-build.md` ("5.0.x or 5.1.0 to
-  5.1.1"). The README badge (`badge/version-5.1.0-blue`) names the last *published* version: the Agent
-  raises it to 5.1.1 in a small PR to `dev` (and in `maint-2026`). Check: the release page shows the tag.
-- [ ] **4.11 After 5.1.1.** Who: Agent. RELEASING.md section 5 checks (POM against 5.1.0, resolve from a
-  clean cache with only Maven Central); rebuild the default testbed stack from the published 5.1.1
+  https://github.com/intermine/intermine/releases/new, tag `intermine-5.2.0`, title "InterMine 5.2.0",
+  body: the `RELEASE_NOTES` 5.2.0 section plus a link to `docs/UPGRADING-build.md` ("5.0.x, 5.1.0 or
+  5.1.1 to 5.2.0"). The README badge (`badge/version-5.1.0-blue` on 16 Nov) names the last *published* version: the Agent
+  raises it to 5.2.0 in a small PR to `dev` (and in `maint-2026`). Check: the release page shows the tag.
+- [ ] **4.11 After 5.2.0.** Who: Agent. RELEASING.md section 5 checks (POM against 5.1.0, resolve from a
+  clean cache with only Maven Central); rebuild the default testbed stack from the published 5.2.0
   without `--intermine-src` *(the published-artefact path of `full-build.sh` is pinned to 5.0.8 today;
   needs a small change)*.
 
 ---
 
-## 5. Release InterMine 6.0.0 (from `maint-2026`, after 5.1.1)
+## 5. Release InterMine 6.0.0 (from `maint-2026`, after 5.2.0)
 
 - [ ] **5.1 Bring `maint-2026` up to the new `dev`.** Who: Agent. Needs: 4.8. Upstream `dev` now contains
-  the 5.1.1 backports, which conflict with their originals in about 34 files.
+  the 5.2.0 backports, which conflict with their originals in about 34 files.
   ```bash
   W=/Users/gos/claude_projects/update_intermine_planning/worktrees/intermine/merge-maint-2026
   git -C $W fetch origin && git -C $W status && git -C $W log --oneline -3
-  git -C $W log --no-merges --cherry-pick --right-only --oneline maint-2026...release/5.1.1-candidate   # 33 lines today
+  git -C $W log --no-merges --cherry-pick --right-only --oneline maint-2026...release/5.2.0-candidate   # 33 lines today
   git -C $W merge --no-ff origin/dev
   ```
-  Resolve each conflict towards the `maint-2026` version, after checking that each of the 33 5.1.1-only
+  Resolve each conflict towards the `maint-2026` version, after checking that each of the 33 5.2.0-only
   commits listed is superseded on `maint-2026` (they are backports of `maint-2026` commits, but the
-  RELEASE_NOTES 5.1.1 entry and any 5.1.1-only wording must survive). Then full gates (2.2, JDK 17 and 8),
+  RELEASE_NOTES 5.2.0 entry and any 5.2.0-only wording must survive). Then full gates (2.2, JDK 17 and 8),
   CI (2.3), testbed `ut` (2.6), nightly (2.4) on the merge, push to `fork`. Check: `git -C $W rev-list
   --count maint-2026..origin/dev` prints 0; gates green. Undo before push: `git -C $W merge --abort` or
   `git -C $W reset --hard fork/maint-2026` (this worktree only).
@@ -433,7 +445,7 @@ is what gets built and published.
   works, with a Gradle deprecation notice; jars are Java 8 bytecode); cglib gone (Byte Buddy); commons-lang
   2 gone from every classpath; Torque gone (`schemafile` ignored); OpenID 2.0 login, Bouncy Castle and
   Xalan removed; DWR exposes only listed methods; bio-source POM scopes; registry lookup timeouts; plus the
-  5.1.1 items. Gos reads and approves the text.
+  5.2.0 items. Gos reads and approves the text.
 - [ ] **5.3 Expert review items 3 and 6 answered** (or accepted by you as is). Who: Gos.
 - [ ] **5.4 Manual testing of the 6.0.0 column complete** (HUMAN_TESTING.md sections 1-8) and "Go 6.0.0 at
   <sha>" (2.9). Who: Gos.
@@ -447,7 +459,7 @@ is what gets built and published.
   in the upload URL. Same failure table.
 - [ ] **5.7 Push the tag, GitHub release, badge.** Who: Gos / Agent. `git push origin intermine-6.0.0`;
   GitHub release "InterMine 6.0.0" with the RELEASE_NOTES section and a prominent link to
-  `docs/UPGRADING-build.md` ("5.1.1 to 6.0.0"); README badge to 6.0.0 (Agent, PR).
+  `docs/UPGRADING-build.md` ("5.2.0 to 6.0.0"); README badge to 6.0.0 (Agent, PR).
 - [ ] **5.8 Mine and bio-source forks against the published 6.0.0.** Who: Agent. `humanmine`, `flymine`,
   `humanmine-bio-sources`, `flymine-bio-sources` already ask for `6.0.+` on `maint-2026`. With only Maven
   Central (no `mavenLocal()` content): `./gradlew --refresh-dependencies :dbmodel:tasks` in each mine
@@ -463,7 +475,7 @@ is what gets built and published.
 - [ ] **5.10 Announce.** Who: **Gos**. The guide: "announcements are posted on twitter and the mailing lists
   and discussed in detail on the community calls". A short post: what 6.0.0 is (maintenance major
   release, no data-model change), who must act (every mine: build upgrade, `UPGRADING-build.md`), that
-  5.1.1 is the drop-in update for mines that cannot move yet, and the support route (GitHub issues).
+  5.2.0 is the drop-in update for mines that cannot move yet, and the support route (GitHub issues).
   Whether the `intermine/im-docs` documentation site needs a 6.0 version is open *(unverified)*.
 
 ---
@@ -575,7 +587,8 @@ versions are identical):
   release notes are available on the Releases page, and announcements are posted on twitter and the
   mailing lists and discussed in detail on the community calls."
 - Versioning policy (http://intermine.org/im-docs/docs/intermine/intermine-versions/): semantic versioning;
-  "MAJOR incompatible API changes", "PATCH backwards-compatible bug fixes". Hence 5.1.1 (patch) and 6.0.0
+  "MAJOR incompatible API changes", "PATCH backwards-compatible bug fixes". Hence 5.1.1 and 5.0.9 (patch,
+  the security releases), 5.2.0 (minor, because mines must change their build files a little) and 6.0.0
   (major, build-incompatible).
 - intermine's own `CONTRIBUTING.md` (on `maint-2026`) adds: "Branch from `dev` and open your pull request
   against `dev`. `master` only receives releases." and that "InterMine CI" and "Checkstyle" must be green.
@@ -601,7 +614,7 @@ reviewable through the description rather than by rewriting history. Reasons:
    is still reachable upstream, and future `git merge` between the fork and upstream stays clean.
 4. The guide's "single purpose" and "not code dumps" are about what a contribution is for; each commit is
    single-purpose with a detailed message (`<area>: <summary> [<bead-id>]`), and the PR as a whole has one
-   purpose: "the 5.1.1 release" or "the 6.0.0 release". Say this in the description.
+   purpose: "the 5.2.0 release" or "the 6.0.0 release". Say this in the description.
 5. The guide's "rebase merges" advice for keeping a feature branch current would rewrite 278 commits;
    use a plain merge of upstream `dev` into the branch instead (5.1). Mention this deviation in the PR.
 
@@ -614,8 +627,8 @@ rebase to build them.
 
 | # | Upstream repo | From (fork branch) | Into | When | Notes |
 |---|---|---|---|---|---|
-| 1 | intermine/intermine | `gmicklem:release/5.1.1-candidate` | `dev`, then `dev` -> `master` | 4.6-4.8 | merges cleanly into current `dev` |
-| 2 | intermine/intermine | `gmicklem:maint-2026` | `dev`, then `dev` -> `master` | 5.5, after #1 and 5.1 | needs the merge of post-5.1.1 `dev` first |
+| 1 | intermine/intermine | `gmicklem:release/5.2.0-candidate` | `dev`, then `dev` -> `master` | 4.6-4.8 | merges cleanly into current `dev` |
+| 2 | intermine/intermine | `gmicklem:maint-2026` | `dev`, then `dev` -> `master` | 5.5, after #1 and 5.1 | needs the merge of post-5.2.0 `dev` first |
 | 3 | intermine/humanmine-bio-sources | `gmicklem:maint-2026` | `master` | after 6.0.0 is on Central and its CI is fixed (5.8) | |
 | 4 | intermine/flymine-bio-sources | `gmicklem:maint-2026` | `master` | as #3 | |
 | 5 | intermine/humanmine | `gmicklem:maint-2026` | **ask first** | after #3 | **Production HumanMine may be built from `master`** *(unverified)*: merging Gradle 8.14 build files there breaks a Gradle 4.9 production build. Agree with whoever runs production; otherwise target a new branch such as `intermine-6.0` |
@@ -649,11 +662,11 @@ https://github.com/gmicklem/intermine-planning).>
 
 ### Contents, by theme
 <Grouped bullet list with the merge commit ids: build/Gradle, publishing, security dependencies,
-removed dependencies, webapp fixes, API fixes, docs, CI. For intermine 5.1.1: the 22 items of
-"5.1.1 changes" in docs/RELEASING.md.>
+removed dependencies, webapp fixes, API fixes, docs, CI. For intermine 5.2.0: the 22 items of
+"5.2.0 changes" in docs/RELEASING.md.>
 
 ### For deployers
-<Non-breaking (5.1.1) / breaking (6.0.0). Migration guide: docs/UPGRADING-build.md, section ...>
+<Non-breaking (5.2.0) / breaking (6.0.0). Migration guide: docs/UPGRADING-build.md, section ...>
 
 ## Testing
 
@@ -698,7 +711,7 @@ When an agent writes the draft, it ends with the line `🤖 Generated with [Clau
 
 - [ ] **8.1 Production is not touched.** Nothing in this sprint deploys to, or changes, the production
   HumanMine (www.humanmine.org) or FlyMine (www.flymine.org); they were only read (public web services)
-  by some tests. Moving them to 5.1.1 or 6.0.0 is a separate decision for whoever runs them, using
+  by some tests. Moving them to 5.2.0 or 6.0.0 is a separate decision for whoever runs them, using
   `docs/UPGRADING-build.md`. See also the caution at PRs #5 and #6.
 - [ ] **8.2 Final planning-repo state.** Who: Agent. Final `status/STATUS.md`, a closing `status/LOG.md`
   entry (the release shas and tags), `status/sprint-report.md`, `status/beads-final.md` (7.5.1), the
@@ -720,8 +733,8 @@ When an agent writes the draft, it ends with the line `🤖 Generated with [Clau
   asset on `gmicklem/rdfc2im`.
 - [ ] **8.4 Branch tidy-up after upstream merges.** Who: Agent, optional. Task branches `maint/*` on the
   forks can be deleted once their content is in upstream (`git push fork --delete maint/<id>-<slug>`);
-  keep `maint-2026` and `release/5.1.1-candidate` until both releases are out. A `5.1.x` branch for
-  future 5.1 hot fixes can be made later from the tag (`git branch 5.1.x intermine-5.1.1`).
+  keep `maint-2026` and `release/5.2.0-candidate` until both releases are out. A `5.2.x` branch for
+  future 5.2 hot fixes can be made later from the tag (`git branch 5.2.x intermine-5.2.0`).
 - [ ] **8.5 Credentials.** Who: **Gos**. When the sprint ends, revoke or rotate the GitHub token stored as
   the sandbox secret (it has `repo` and `workflow` scope on your account), and revoke the Clojars deploy
   token and Portal user token if they were only for this release. Keep the GPG key (backed up) for future

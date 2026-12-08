@@ -13,7 +13,7 @@ alignment viewer and the others. The aim is a hybrid build:
 - refresh the Genomics England public lists when HumanMine is rebuilt.
 
 **How this was checked.** Everything below was read from the repositories, from the two
-running demo stacks (`:8090` 5.1.1, `:18090` 6.0.0, BlueGenes with tools on `:15001`) and
+running demo stacks (`:8090` 5.2.0, `:18090` 6.0.0, BlueGenes with tools on `:15001`) and
 with about 25 read-only requests to www.humanmine.org. Anything marked *unverified* could not
 be checked from the sandbox; most data hosts are blocked (§3).
 
@@ -645,7 +645,7 @@ sprint's practice.
 | D-2 | Locations, gene models and GO: stock loaders (ncbi-gff, go-annotation) now, or RDF (im-ore.18) | Stock now for milestone 1. Keep im-ore.18 as the RDF replacement once it matches |
 | D-3 | Which tools matter most | Order: Protein Visualizer, MSA, JBrowse 2, then Cytoscape, then the expression tools. This matches mine-tests `[mines.humanmine.tools].rendered` (JBrowse, ProteinVisualizer, MSAViewer, HumanTissueExpression, ProteinAtlasTissueExpression, Cytoscape) |
 | D-4 | Add PAX6 (and other fixture genes) to the demo panel; regenerate the CI data asset | Yes |
-| D-5 | Keep both 5.1.1 (`:8090`) and 6.0.0 (`:18090`) stacks | Keep 5.1.1 as the **RDF-only baseline** (unchanged) and do the hybrid on `ut` only. The humanmine-bio-sources fork is converted to 6.0 only, and the Docker volume disk holds about 5 GB free |
+| D-5 | Keep both 5.2.0 (`:8090`) and 6.0.0 (`:18090`) stacks | Keep 5.2.0 as the **RDF-only baseline** (unchanged) and do the hybrid on `ut` only. The humanmine-bio-sources fork is converted to 6.0 only, and the Docker volume disk holds about 5 GB free |
 | D-6 | Stock UniProt: Swiss-Prot only, or also TrEMBL | Swiss-Prot plus varsplic. TrEMBL already arrives from RDF. Note the demo has 58 proteins for CYP2D6 against HumanMine's 2, so the MSA viewer would try to align 58 sequences. Consider limiting `Gene.proteins` to reviewed entries (an rdfc2im `core:reviewed` filter) |
 | D-7 | Restricted data (OMIM, DisGeNET, KEGG) | Load only from Gos's local copies; never in the cache release asset; skip on CI |
 | D-8 | PanelApp scope | **Decided (Gos):** whatever PanelApp currently provides; all panels, Green genes, panel version recorded; archive the current 184 lists in `gmicklem/historic_artefacts` first (T2.1) |
@@ -653,7 +653,7 @@ sprint's practice.
 | D-10 | Approve sandbox network allows for the data hosts in §3 | Needed before T0.4 and T1.x fetches |
 
 **Decided 17 Nov 2026 (Gos):** D-1 all genes as identifiers, panel-deep; D-2 stock loaders now;
-D-3 protein viewer, alignment, JBrowse 2, Cytoscape, expression; D-4 yes; D-5 5.1.1 baseline, hybrid on
+D-3 protein viewer, alignment, JBrowse 2, Cytoscape, expression; D-4 yes; D-5 5.2.0 baseline, hybrid on
 6.0.0; D-6 Swiss-Prot + varsplic; D-7 local copies only, never in CI; D-8 Green, all panels, archive
 first; D-9 DBCLS server; D-10 allows approved. Record: decisions/0009-hybrid-humanmine-testbed.md.
 
@@ -839,8 +839,8 @@ load.
    `gene_summaries.txt` generator, `humanmine-static`'s `datasets.xml` repo, and how the
    2021 lists were made are all outside the cloned repos. Gos's `/micklem` copies may be the
    only source.
-10. **5.1.1 compatibility.** The humanmine-bio-sources fork is on the 6.0 line, so the hybrid
-   is 6.0.0 only. If Gos wants the 5.1.1 stack hybrid too, that is a second jar set and is
+10. **5.2.0 compatibility.** The humanmine-bio-sources fork is on the 6.0 line, so the hybrid
+   is 6.0.0 only. If Gos wants the 5.2.0 stack hybrid too, that is a second jar set and is
    *unverified*.
 11. **Demo-versus-HumanMine protein counts.** The RDF uniprot loads TrEMBL linked by symbol
     (58 proteins for CYP2D6 against 2 on HumanMine). The MSA and protein tools will behave

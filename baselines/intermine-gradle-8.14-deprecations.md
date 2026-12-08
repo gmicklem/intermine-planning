@@ -1,5 +1,7 @@
 # InterMine on Gradle 8.14.6: deprecation warnings (im-ee7.3, step 3b)
 
+Note (8 Dec 2026): the maintenance release called 5.1.1 in this document is now 5.2.0; InterMine 5.1.1 is the security release of 8 December 2026.
+
 This file lists every Gradle deprecation warning that the InterMine builds print on Gradle 8.14.6. Gradle 8.14 warns about what Gradle 9.0 (and 10.0) removes, so this is the input for the 9.x step in `decisions/gradle-upgrade-path.md` (section 3.4). It has the same layout as `intermine-gradle-7.6-deprecations.md`.
 
 **Source.** The full gate on branch `maint/im-ee7.3-gradle-814-flip` at `c58f5e79cd` (and again at `28a0714e4c`, same result) (Gradle 8.14.6, JDK 8, PG18, `GATE_CLEAN=1`, `--warning-mode all --stacktrace`, 15 Nov 2026), 20 Gradle invocations: clean, publishToMavenLocal, build and checkstyleMain in plugin, intermine, bio, bio/sources, bio/postprocess and bio/postprocess-test. I read every log. testmine is not in the gate, so I ran it separately with the 8.14.6 distribution and a private Gradle home: `tasks --all`, `:webapp:war :dbmodel:loadsadata --dry-run`, a real `:dbmodel:loadsadata`, `:dbmodel:insertUserData`, `:webapp:war` and `:webapp:cargoRunLocal` (Tomcat 9 started, the webapp answered `/service/version` and a query). The flymine smoke copy is covered at the end.

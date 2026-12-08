@@ -36,7 +36,7 @@ Upgrade Gradle in steps and keep Gradle as the build system (`plans/00-overview.
 
 Positive:
 - Deployers keep the plugin they already use; their mines are not rewritten.
-- Each step has a clear gate and the first step (6.9.4) is landable as a non-breaking 5.1.1.
+- Each step has a clear gate and the first step (6.9.4) is landable as a non-breaking 5.2.0.
 - A version catalog plus dependabot/renovate makes later bumps routine; the plan expects a modest upgrade
   roughly every two years, not another rewrite.
 
@@ -46,7 +46,7 @@ Negative:
 - Deployers will need a migration guide (`docs/UPGRADING-build.md`, B5) once 7+ lands.
 
 Follow-ups:
-- Fallback if B2 is slow: ship Gradle 6.9.4 plus Tier 1 dependency bumps plus modern CI as 5.1.1, with
+- Fallback if B2 is slow: ship Gradle 6.9.4 plus Tier 1 dependency bumps plus modern CI as 5.2.0, with
   Gradle 8 / JDK 17 as 6.0.
 - Move publishing to `maven-publish` plus the Central Portal plugin; document in `docs/RELEASING.md`.
 
@@ -57,7 +57,7 @@ Follow-ups:
 - **Stay on Gradle 4.9.** Not stated in the plans as an option; implicitly rejected because Gradle 7+
   removal of `compile`, `maven` and related features and the dead OSSRH publishing target force a move.
 - **Jump straight to Gradle 8.** Rejected in favour of stepwise upgrades: 6.9.4 still accepts `compile` and
-  surfaces every deprecation, which makes the later steps mechanical and allows an early 5.1.1.
+  surfaces every deprecation, which makes the later steps mechanical and allows an early 5.2.0.
 
 ## Review trigger
 
@@ -69,8 +69,8 @@ grant work retires the deployer-facing plugin so the deployer-impact argument no
 
 Gradle 7 runs Checkstyle in a worker without the module classpath, and checkstyle 7.8.1's `JavadocMethod` needs that classpath to resolve `@throws` types (41 sites fail). Rather than bump checkstyle mid-flip (config migration, risk R7), the flip ships `config/gradle/checkstyle-classpath.gradle`: ~100 lines that replace each Checkstyle task's action with the Gradle 6.9-style Ant call, including a small custom class loader. It is correct (verified by deleting a `@throws` tag) but it is exactly the kind of convoluted build code we do not want to keep. Decision: merged as a bridge, with issue "R7 checkstyle bump" (P1) to bump checkstyle and delete the file before 6.0.0 is cut.
 
-## Addendum 2026-11-15 (afternoon): 5.1.1 plugin compatibility verified
+## Addendum 2026-11-15 (afternoon): 5.2.0 plugin compatibility verified
 
-The 5.1.1 candidate (`release/5.1.1-candidate`, built on Gradle 6.9.4) loads and runs its tasks in a humanmine copy on the Gradle 4.9 wrapper and on 6.9.4 (im-ee7.34). The 7.6.6-built plugin does not run on 4.9 (`NoClassDefFoundError: groovy/ant/AntBuilder`, seen in the G1 testbed run), confirming the release mapping: 5.1.1 from the 6.9.4 branch, 6.0.0 from the Gradle 8 branch requiring Gradle 8.14 in the mine.
+The 5.2.0 candidate (`release/5.2.0-candidate`, built on Gradle 6.9.4; called 5.1.1 and `release/5.1.1-candidate` until 8 Dec 2026, when InterMine 5.1.1 was published as a security release) loads and runs its tasks in a humanmine copy on the Gradle 4.9 wrapper and on 6.9.4 (im-ee7.34). The 7.6.6-built plugin does not run on 4.9 (`NoClassDefFoundError: groovy/ant/AntBuilder`, seen in the G1 testbed run), confirming the release mapping: 5.2.0 from the 6.9.4 branch, 6.0.0 from the Gradle 8 branch requiring Gradle 8.14 in the mine.
 
 **Addendum 15 Nov 2026 (R7):** the temporary checkstyle bridge `config/gradle/checkstyle-classpath.gradle` is gone. Checkstyle 7.8.1 became 9.3 (the last release that runs on JDK 8) through the plain Gradle checkstyle plugin, merged as 256977fbcb. One rule is weaker than before: 9.3 cannot demand a `@throws` tag per checked exception without a classpath (im-ee7.45 tracks whether to replace it). 26 malformed Javadoc comments are suppressed by message match until fixed.

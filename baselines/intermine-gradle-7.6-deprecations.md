@@ -1,5 +1,7 @@
 # InterMine on Gradle 7.6.6: deprecation warnings (im-ee7.2, step 2b)
 
+Note (8 Dec 2026): the maintenance release called 5.1.1 in this document is now 5.2.0; InterMine 5.1.1 is the security release of 8 December 2026.
+
 This file lists every Gradle deprecation warning that the InterMine builds print on Gradle 7.6.6. Gradle 7.6 warns about what Gradle 8.0 removes or turns into an error, so this is the input for step 3a in `decisions/gradle-upgrade-path.md` (section 3.3). It has the same layout as `intermine-gradle-6.9.4-deprecations.md`.
 
 **Source.** The full gate on branch `maint/im-ee7.2-gradle-76-flip` at `cfe3025c18` (Gradle 7.6.6, JDK 8, PG18, `GATE_CLEAN=1`, `--warning-mode all --stacktrace`, 15 Nov 2026). I read every `.gate-logs/*.log`: clean, publishToMavenLocal, build and checkstyleMain in plugin, intermine, bio, bio/sources, bio/postprocess and bio/postprocess-test. testmine is not part of the gate, so I ran it separately: `tasks --all`, `:webapp:war :dbmodel:loadsadata --dry-run`, and a real `:webapp:war`. The flymine smoke copy is covered at the end.

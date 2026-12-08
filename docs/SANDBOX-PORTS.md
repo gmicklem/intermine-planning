@@ -11,7 +11,7 @@ Companion file: `docs/SANDBOX-NETWORK.md` (outbound hosts to allow).
 
 | Port | What | URL on the Mac |
 |---|---|---|
-| 8090 | 5.1.1-line baseline demo mine (InterMine web services and classic webapp) | http://localhost:8090/humanmine |
+| 8090 | 5.2.0-line baseline demo mine (built as "5.1.1 baseline", now 5.2.0; InterMine web services and classic webapp) | http://localhost:8090/humanmine |
 | 5000 | BlueGenes on the baseline demo mine | http://localhost:5000 |
 | 5001 | new BlueGenes build on the baseline demo mine | http://localhost:5001 |
 | 18090 | "ut" hybrid HumanMine demo mine (6.0.0 line) | http://localhost:18090/humanmine |

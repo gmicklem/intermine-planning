@@ -10,7 +10,7 @@ server (133.39.78.111, CentOS 7, 251 GB RAM, KVM, Docker 20.10); the sandbox can
 | D-2 | Locations, gene models, GO for milestone 1 | Stock loaders (ncbi-gff, go-annotation) now; RDF route (im-ore.18) later when it matches |
 | D-3 | Tool order | Protein viewer, alignment viewer, JBrowse 2, then Cytoscape, then the expression tools |
 | D-4 | Fixture genes | Add PAX6 and the other mine-tests fixture genes to the demo panel; regenerate the CI data asset |
-| D-5 | Stacks | 5.1.1 (:8090) stays the RDF-only baseline, unchanged; the hybrid is built on the 6.0.0 ut stack (:18090) only |
+| D-5 | Stacks | 5.2.0 (:8090) stays the RDF-only baseline, unchanged; the hybrid is built on the 6.0.0 ut stack (:18090) only |
 | D-6 | UniProt scope | Swiss-Prot plus splice variants only; TrEMBL comes from RDF-portal |
 | D-7 | Restricted data (OMIM, DisGeNET, KEGG) | Only from Gos's local copies; never in the CI release asset; skipped on CI |
 | D-8 | Genomics England lists | All current PanelApp panels, Green genes, panel version recorded; archive the previous lists in gmicklem/historic_artefacts before every refresh (done 17 Nov for the 2021 set) |

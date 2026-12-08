@@ -15,7 +15,7 @@ Claims I could not confirm from those sources are marked **(verify)**.
 ## 0. Decisions in brief
 
 1. **Versions.** Use 6.9.4 (the last 6.x). For step 2 use 7.6.4 as the bead says; 7.6.6 is a patch-only bump with fixes and can replace it at no cost. For step 3 use **8.14.6**: 8.14.7 was published four days ago, which breaks the two-week age rule.
-2. **Release mapping.** Step 1 ships as **5.1.1**, which must still work for deployers on Gradle 4.9 (Gos, `plans/10-intermine-backend.md:77`). Steps 2 and 3 ship together as **6.0.0**. The 7.6.4 state is an internal checkpoint and is never released. This way deployers move 4.9 -> 8.14 once.
+2. **Release mapping.** Step 1 ships as **5.2.0** (called 5.1.1 in this document until 8 Dec 2026, when InterMine 5.1.1 was published as a security release), which must still work for deployers on Gradle 4.9 (Gos, `plans/10-intermine-backend.md:77`). Steps 2 and 3 ship together as **6.0.0**. The 7.6.4 state is an internal checkpoint and is never released. This way deployers move 4.9 -> 8.14 once.
 3. **The plugin is coupled to Gradle through its Groovy runtime.** Gradle 4.9 ships Groovy 2.4, 6.9 ships 2.5, 7.6 and 8.14 ship Groovy 3 (UG8 "Upgrade to Groovy 3.0.24"), and 9 ships Groovy 4 (UG9:439). Only old-compiled-on-new-runtime is safe. So plugin 6.0.0 requires Gradle 8.14.x in the mine. `flymine/gradle.properties:1` pins `imVersion=5.1.+`, so any 5.1.x plugin silently reaches that mine and must run on 4.9.
 4. **Fix first, then flip.** Every change that both the old and the new Gradle accept is made and gated on the *old* wrapper, in parallel batches. The wrapper is then flipped in one commit. This is required: a single `compile` line anywhere in a build stops the whole build from configuring on 7.x. Parallel per-batch gates are therefore impossible after the flip.
 5. **`compile` is split into `api` and `implementation`, not renamed wholesale to `implementation`.** Modules that deployers compile against apply `java-library` and use `api`; everything else uses `implementation`. Renaming everything to `implementation` would change the POM scope from compile to runtime, and Gradle 5+ honours that split when consuming POMs (UG4:573). That would break deployer webapp compiles, for example `humanmine/webapp/build.gradle:27-29`.
@@ -34,7 +34,7 @@ Counts come from grep over the 95 `build.gradle`, 7 `settings.gradle`, 8 `gradle
 | 3 | `task copyGenomicModel(type: Copy, overwrite: true)` replaces a realized plugin task | error 6.0 (UG5:479) | 1 | `bio/model/build.gradle:62` | `tasks.named('copyGenomicModel') { enabled = false }`, plus a `processResources { from('.') { include 'core.xml'; rename { 'genomic_model.xml' } } }` | 1, blocks configuration |
 | 4 | Ivy `layout "pattern", { }` | removed 7.0 (UG6:433) | 10 sites, 7 files | `bio/build.gradle:35`, `bio/core/build.gradle:7`, `bio/sources/build.gradle:7,76`, `bio/postprocess*/build.gradle`, `testmine/build.gradle:37` | `patternLayout { artifact '...' }` | 1 |
 | 5 | `compile` / `testCompile` / `runtime` declarations | warn 6.x, removed 7.0 (UG6:356) | 321 lines in 92 files; 46 in 14; 21 in 9 | everywhere; `bio/sources/build.gradle:103-127` | `api` or `implementation`, `testImplementation`, `runtimeOnly` (rule in decision 5) | 2a |
-| 6 | Resolving `compile` / `testCompile` directly | warn 6.x, removed 7.0 | plugin 29 calls in 7 classes; `testmine/dbmodel/build.gradle` 10; `intermine/testresources/build.gradle` 5 | `DBModelUtils.groovy:51-126`, `IntegrateUtils.groovy:33-298` | `runtimeClasspath`, `testRuntimeClasspath` (both exist in 4.9, so the plugin change can ship in 5.1.1) | 1 (plugin), 2a (scripts) |
+| 6 | Resolving `compile` / `testCompile` directly | warn 6.x, removed 7.0 | plugin 29 calls in 7 classes; `testmine/dbmodel/build.gradle` 10; `intermine/testresources/build.gradle` 5 | `DBModelUtils.groovy:51-126`, `IntegrateUtils.groovy:33-298` | `runtimeClasspath`, `testRuntimeClasspath` (both exist in 4.9, so the plugin change can ship in 5.2.0) | 1 (plugin), 2a (scripts) |
 | 7 | `configurations { provided; compile.extendsFrom provided }` | `compile` removed 7.0 | 4 files | `intermine/api:22-25` (no dependencies; dead), `intermine/objectstore:14-17`, `bio/core:46-48`, `bio/sources/psi-complexes:20-23` | `bundled` + `implementation.extendsFrom(bundled)`; keep the jar bundling | 2a |
 | 8 | `jar { dependsOn configurations.runtime }` | `runtime` removed 7.0 | 3 | `intermine/api:45`, `intermine/objectstore:45`, `bio/core:96` | delete it (the bundled inputs are plain files) | 2a |
 | 9 | `apply plugin: 'maven'`, `uploadArchives { mavenDeployer }`, and the `install` task | removed 7.0 (UG6:407-414) | 6 apply, 5 upload | `plugin/build.gradle:3,43`, `intermine/build.gradle:6,128`, `bio/build.gradle`, `bio/sources/build.gradle`, `bio/postprocess/build.gradle`, `bio/postprocess-test/build.gradle:36` (apply only) | `maven-publish`; `publishToMavenLocal` replaces `install` | 1b |
@@ -92,7 +92,7 @@ Stale modules: `bio/sources/uberon` and `bio/sources/example-sources/kegg-*` hav
 
 ### 2.2 Behaviour changes for deployer mines
 
-| Change | 5.1.1 (step 1) | 6.0.0 (steps 2+3) |
+| Change | 5.2.0 (step 1) | 6.0.0 (steps 2+3) |
 |---|---|---|
 | Gradle needed in the mine | 4.9 (unchanged; verified by the compat smoke test in section 3) | **8.14.x** (Groovy 3; built against the 8.14 API) |
 | Ant task classpath | `runtimeClasspath` instead of `compile`: a superset that also includes `runtimeOnly`; jar order may differ (risk R9) | same |
@@ -127,7 +127,7 @@ find ~/.m2/repository/org/intermine -name '*.pom' -exec cp {} "$BASE/pom/" \;
 
 Each later gate compares against these four things: test counts, dependency trees, artifact listings and POM dependency scopes.
 
-### 3.1 Step 1: 4.9 -> 6.9.4 (im-ee7.1, ships as 5.1.1)
+### 3.1 Step 1: 4.9 -> 6.9.4 (im-ee7.1, ships as 5.2.0)
 
 **Minimum needed for the builds to configure:** inventory rows 1, 2 and 3, plus the wrapper URL. Everything else still runs on 6.9.4, with warnings.
 
@@ -136,7 +136,7 @@ Each later gate compares against these four things: test counts, dependency tree
 | S1-core (do first) | `config/lib/install_intermine.py:188`; the 7 `*/gradle/wrapper/gradle-wrapper.properties.in` (add `distributionSha256Sum`); `testmine/build.gradle:72,86-88`; `bio/model/build.gradle:62-70` | default URL `gradle-6.9.4-bin.zip`; the 3 blockers | Opus spike, 2-3 h including 2 gate runs |
 | S1-clean | 7 files with ivy repos (row 4); 9 files with `classifier =` (row 13); plugin 7 classes (row 6 `compile` -> `runtimeClasspath`, row 22 renames) | API-compatible with 4.9 and 6.9.4 | Sonnet, 1.5 h |
 | S1-wrap | `plugin`, `intermine`, `bio`, `bio/sources`, `bio/postprocess`, `bio/postprocess-test`, `testmine`: `gradlew`, `gradlew.bat`, `gradle/wrapper/gradle-wrapper.jar` | `./gradlew wrapper --gradle-version 6.9.4 --distribution-type bin` in each | Sonnet, 0.5 h |
-| S1b-publish | 6 builds' publishing blocks (rows 9-12, 30); `install_intermine.py:137`; `testmine/setup.sh:85-86`; `config/ci/run.sh:31`; planning `gate-intermine.sh:181` (add `GATE_INSTALL_TASK`, default `publishToMavenLocal`) | `maven-publish` works on 6.9.4. It has to be done before 5.1.1 can be released at all, because OSSRH is gone. The POM scope mapping for `compile`/`runtime` does not change. | Opus, 3 h |
+| S1b-publish | 6 builds' publishing blocks (rows 9-12, 30); `install_intermine.py:137`; `testmine/setup.sh:85-86`; `config/ci/run.sh:31`; planning `gate-intermine.sh:181` (add `GATE_INSTALL_TASK`, default `publishToMavenLocal`) | `maven-publish` works on 6.9.4. It has to be done before 5.2.0 can be released at all, because OSSRH is gone. The POM scope mapping for `compile`/`runtime` does not change. | Opus, 3 h |
 
 Order: S1-core -> (S1-clean, S1-wrap in parallel) -> S1b-publish. Inside each build the usual order applies: plugin, then intermine, then bio, then bio/sources, bio/postprocess, bio/postprocess-test, then testmine.
 
@@ -146,13 +146,13 @@ GATE_INSTALL_ARGS="--gradle_distribution_url https://services.gradle.org/distrib
   scripts/gate-intermine.sh "$WT" all                     # install (S1b+: publishToMavenLocal) + build + checkstyleMain + reports
 (cd testmine && ./gradlew --warning-mode all help && ./gradlew :dbmodel:loadsadata --dry-run && ./gradlew :webapp:war --dry-run)
 grep -h 'deprecated' "$WT"/.gate-logs/*.log | sort | uniq -c | sort -rn > deprecations-6.9.4.txt   # input to step 2
-# deployer compat smoke (5.1.1 plugin must run on 4.9):
-cd ../humanmine && sed -i 's/5.0.+/5.1.1/' gradle.properties && ./gradlew --offline :dbmodel:tasks --all && ./gradlew :dbmodel:compileJava --dry-run
+# deployer compat smoke (5.2.0 plugin must run on 4.9):
+cd ../humanmine && sed -i 's/5.0.+/5.2.0/' gradle.properties && ./gradlew --offline :dbmodel:tasks --all && ./gradlew :dbmodel:compileJava --dry-run
 ```
 
 Expected failures:
 - **Configuration errors** from rows 1-3 if they are missed: `Cannot add task 'wrapper'`, `Could not find method stopExecutionIfEmpty()`, `Replacing a task that has already been realized`.
-- **Plugin built with 6.9.4 fails on deployer 4.9**: Groovy 2.5 bytecode on a 2.4 runtime, seen as `NoSuchMethodError` from `org.codehaus.groovy.runtime.*`. Fallback: build the 5.1.1 plugin jar with a 4.9 wrapper in `plugin/` only. Old-compiled-on-new is the safe direction; `intermine` and `bio` on 6.9.4 can load it.
+- **Plugin built with 6.9.4 fails on deployer 4.9**: Groovy 2.5 bytecode on a 2.4 runtime, seen as `NoSuchMethodError` from `org.codehaus.groovy.runtime.*`. Fallback: build the 5.2.0 plugin jar with a 4.9 wrapper in `plugin/` only. Old-compiled-on-new is the safe direction; `intermine` and `bio` on 6.9.4 can load it.
 - **POM-consumption changes**: Gradle 5+ separates compile and runtime scopes (UG4:573), and from 6.0 a module whose metadata file is missing is treated as absent (UG5:403). This only bites consumers that read POMs (testmine via Central, deployers). Spot checks of `taglibs:string`, `mockobjects*`, `stax`, `ant`, `JOpenId`, `dwr`, `xmlunit`, `fastutil`, `antlr` and `tomcat@zip` all have POMs on Central.
 - **Test-count drift**: there is no intended behaviour change, so any delta against the baseline is a bug.
 
@@ -278,7 +278,7 @@ Result: about 26 explicit edges remain, all lifecycle, out of 94.
 |---|---|---|---|
 | R1 | **Plugin and Gradle coupling for deployers**, plus a dynamic `imVersion` | decision 3; `flymine/gradle.properties:1` | compat smoke test in the step 1 gate; 6.0.0 is a new major so `5.1.+` cannot pick it up; release notes say "plugin 6 requires Gradle 8.14" |
 | R2 | **`install_intermine.py` assumptions**: a single wrapper URL for all builds (:188); `install` task (:137); module list skips `bio/postprocess-test` and `testmine` (:121-127); offline mode turns `distributionUrl` into a bare zip name (:200-201), which has to sit next to each `gradle-wrapper.properties`; the `**/gradle.properties.in` glob also writes `testmine/webapp/gradle.properties` (subproject, ignored for `org.gradle.jvmargs`); generated files are gitignored (`.gitignore:227-228`) | file | S1-core: URL plus checksum; S1b: `publishToMavenLocal`; keep the templates (offline mode needs them) |
-| R3 | **Ivy local repos** read `build/libs` with artifact-only metadata (`bio/build.gradle:30-42`). There are no transitive dependencies, so every bio module re-declares them. They are listed before Central, so stale jars win. 5.1.1 is not on Central (latest 5.1.0), so an unbuilt upstream fails resolution. Artifact *file names* are the interface. | files | keep `[artifact]-[revision](-[classifier]).[ext]` names stable (`archiveClassifier` keeps them); always gate with upstream rebuilt; composite build removes this later (section 6) |
+| R3 | **Ivy local repos** read `build/libs` with artifact-only metadata (`bio/build.gradle:30-42`). There are no transitive dependencies, so every bio module re-declares them. They are listed before Central, so stale jars win. 5.2.0 is not on Central (latest 5.1.1, the security release of 8 Dec 2026), so an unbuilt upstream fails resolution. Artifact *file names* are the interface. | files | keep `[artifact]-[revision](-[classifier]).[ext]` names stable (`archiveClassifier` keeps them); always gate with upstream rebuilt; composite build removes this later (section 6) |
 | R4 | **Test-jar sharing**: the `testArtifacts` legacy configuration, the `testClasses` classifier jar resolved by `bio/core:74` and `bio/sources:119`, and raw `sourceSets.test.output` access across projects | rows 29-30 | publish the classifier jars explicitly; set `canBeResolved = false` on `testArtifacts`; move to `java-test-fixtures` before any composite |
 | R5 | **antlr 2 caching jar**: flatDir (`intermine/build.gradle:18-20`), no group or version. On 7+ the antlr plugin puts it on `api` (decision 7), so it would leak into the POM/.module (5.1.0 POMs omit it). It is also bundled into the bio-core fat jar (`bio/core/libs`), and `runIQLQuery` adds `antlr-complete:3.5.2` (`DBModelPlugin:353`). | files, Central POM | exclude it from `apiElements`/`runtimeElements`, or publish it once as `org.intermine:antlr-caching:2.7.6`; JDK 17 behaviour is a B4 item |
 | R6 | **Cargo 2.9.0**: no release since 2022; conventions removed in 9.0 | plugin metadata; bytecode | fine for 8.14 **(verify)**; before 9.x, replace with plain Cargo Ant tasks or a manager-API `curl` task. Any replacement package needs a `decisions/package-vetting.md` entry. |

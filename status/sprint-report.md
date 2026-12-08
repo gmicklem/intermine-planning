@@ -1,5 +1,7 @@
 # Sprint report
 
+Note (8 Dec 2026): the maintenance release called 5.1.1 in this document is now 5.2.0; InterMine 5.1.1 is the security release of 8 December 2026.
+
 Generated 2026-11-16 21:13 by `scripts/sprint-report.py` (since 2026-11-14). Regenerate with `python3 -I scripts/sprint-report.py`. All times UTC.
 
 ## 1. Headline

@@ -11,7 +11,7 @@ Added items get a date; checked items move to the bottom with the reviewer's ver
 ### 1. KeySigner: hand-written X.509 writer replaces Bouncy Castle (16 Nov 2026)
 
 - **Where:** intermine `intermine/webapp/src/main/java/org/intermine/web/security/KeySigner.java`
-  (maint-2026 and release/5.1.1-candidate; sprint item C4, bcprov removal).
+  (maint-2026 and release/5.2.0-candidate; sprint item C4, bcprov removal).
 - **What it does:** when a mine configures trusted public keys (`security.publickey.*` in
   web.properties) for JWT bearer-token authentication, `KeyStoreBuilder` wraps each key in a
   self-signed X.509 v3 certificate so it can live in a Java key store; `JWTVerifier` later reads the
@@ -76,7 +76,7 @@ Added items get a date; checked items move to the bottom with the reviewer's ver
 - **Where:** intermine `bio/sources/build.gradle` (dependencies block, comment at lines ~105-125) and
   `bio/postprocess`; the POM mapping (`implementation` → runtime, `api` → compile) is in
   `config/gradle/publishing.gradle`; deployer notes in `docs/UPGRADING-build.md`, section
-  "Dependency scopes in the bio-source POMs". Both lines: 5.1.1 (release/5.1.1-candidate) and 6.0
+  "Dependency scopes in the bio-source POMs". Both lines: 5.2.0 (release/5.2.0-candidate) and 6.0
   (maint-2026).
 - **What changed:** the 5.1.0 POMs listed every dependency of each `bio-source-*` jar in compile
   scope (the old `maven` plugin mapped Gradle's `compile` that way). Since the conversion to

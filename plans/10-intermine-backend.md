@@ -10,7 +10,7 @@ InterMine has had almost no maintenance since 2022, apart from one person revivi
 
 ## Findings
 
-Repository `repos/intermine`, branch `dev`, HEAD 77cf7068da. Version 5.1.1 was never released; the last release was 5.1.0 in Aug 2022.
+Repository `repos/intermine`, branch `dev`, HEAD 77cf7068da. Version 5.1.1 was never released; the last release was 5.1.0 in Aug 2022 (state on 15 Nov 2026). Since 8 Dec 2026 InterMine 5.1.1 is the published security release, and the maintenance release that this plan first called 5.1.1 is 5.2.0.
 
 - Seven separate Gradle builds (`plugin/`, `intermine/`, `bio/`, `bio/sources/`, `bio/postprocess/`, `bio/postprocess-test/`, `testmine/`) are wired together through local ivy dirs and a generated `gradle.properties` (`config/lib/install_intermine.py`). The wrapper is Gradle **4.9** and is not committed.
 - Gradle 7+ removes what the build relies on: `compile` (321 lines in 92 files), `testCompile`, `runtime`, and the `maven` plugin with `uploadArchives` (5 files). The custom Groovy plugin `plugin/src/main/groovy/org/intermine/plugin/**` calls `configurations.getByName("compile")` about 30 times. That plugin is also what every deployer's mine build uses (humanmine and flymine `gradle.properties` pin `imVersion=5.0.+`).
@@ -60,7 +60,7 @@ Each workstream is a beads epic; bullets become issues.
 
 - GitHub Actions: `pull_request` trigger, `setup-java@v4` matrix {8 (until B4), 17, 21} x postgres {14, 16}, Gradle cache, concurrency groups; migrate the ideas from the `speed-up-solr-in-workflow` branch (Docker Solr).
 - `.github/dependabot.yml` for gradle and github-actions.
-- Publishing: `maven-publish` plus the Central Portal plugin, signing via environment variables; document the release steps in `docs/RELEASING.md`. The actual 5.1.1/6.0.0 release is a human step that needs Sonatype credentials.
+- Publishing: `maven-publish` plus the Central Portal plugin, signing via environment variables; document the release steps in `docs/RELEASING.md`. The actual 5.2.0/6.0.0 release is a human step that needs Sonatype credentials.
 - Fix the PR template and CONTRIBUTING.md (link to the guide, branch rules), and the README badges.
 
 ### H. Docs and governance (intermine parts)
@@ -73,8 +73,8 @@ Each workstream is a beads epic; bullets become issues.
 - The Gradle plugin in `plugin/` is what every deployer's mine build uses. The humanmine and flymine `gradle.properties` files pin `imVersion=5.0.+`, so changes to the plugin reach deployers directly. This is why decision 1 upgrades Gradle rather than switching to Maven.
 - B5 updates the humanmine and flymine `gradle.properties`/`build.gradle` as deployer examples, and adds `docs/UPGRADING-build.md` as a migration guide for deployers.
 - Tier 1 dependency bumps are chosen to be non-breaking for deployers' Java code.
-- Fallback if B2 proves slow (B1-B3 together are the critical path and the largest single risk): ship Gradle 6.9.4 plus Tier 1 dependency bumps plus modern CI as **5.1.1**, which still helps deployers, with Gradle 8 / JDK 17 as **6.0**.
-- Gos's decision (15 Nov 2026): breaking changes for deployers are acceptable once Tier 1 security plus Gradle 6.9.4 is landable as a non-breaking 5.1.1.
+- Fallback if B2 proves slow (B1-B3 together are the critical path and the largest single risk): ship Gradle 6.9.4 plus Tier 1 dependency bumps plus modern CI as **5.2.0**, which still helps deployers, with Gradle 8 / JDK 17 as **6.0**.
+- Gos's decision (15 Nov 2026): breaking changes for deployers are acceptable once Tier 1 security plus Gradle 6.9.4 is landable as a non-breaking 5.2.0.
 - The actual release is a human step with Sonatype credentials.
 
 ## Verification (intermine)

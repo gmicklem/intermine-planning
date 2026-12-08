@@ -32,7 +32,7 @@ Tier 2 issue. Replacing a package outright still requires the vetting step in ru
 Positive:
 - Effort goes to what benefits deployers now and survives the grant direction.
 - Avoids a large Struts/JSP rewrite and a Jakarta migration that the grant would make redundant.
-- Keeps the 5.1.1 release (Gradle 6.9.4 plus Tier 1 bumps) small enough to land non-breaking.
+- Keeps the 5.2.0 release (Gradle 6.9.4 plus Tier 1 bumps) small enough to land non-breaking.
 
 Negative:
 - Struts 1, DWR and Lucene 3 stay in the product, with the security exposure that implies beyond

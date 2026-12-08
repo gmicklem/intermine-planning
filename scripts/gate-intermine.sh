@@ -170,7 +170,7 @@ run_step() {
   return $rc
 }
 
-# publishToMavenLocal (maven-publish; `install` was the old maven plugin) writes org.intermine:*:5.1.1 into the Maven local repo. ~/.m2 is
+# publishToMavenLocal (maven-publish; `install` was the old maven plugin) writes org.intermine:*:<version> (5.2.0 or 6.0.0) into the Maven local repo. ~/.m2 is
 # shared between tasks, so by default each task installs into its own repo inside the task home
 # (the intermine builds never read mavenLocal; they resolve each other through file/ivy repos in
 # the worktree, so nothing else changes). GATE_SHARED_M2=1 restores CI's behaviour (~/.m2).
@@ -239,7 +239,7 @@ if [ $FAIL = 0 ]; then
   # in-repo consumer of the plugin's war composition and of the published intermine artefacts
   # (im-jqz.52: ~12 s). Only when the intermine suite is in the gate.
   if [ $FAIL = 0 ] && is_build intermine && [ "${GATE_SKIP_TESTMINE:-0}" != 1 ]; then
-    gradle testmine :dbmodel:copyMineProperties build -x test || FAIL=1   # copyMineProperties explicit for the 5.1.1 line, where :webapp:mergeProperties still needs it
+    gradle testmine :dbmodel:copyMineProperties build -x test || FAIL=1   # copyMineProperties explicit for the 5.2.0 line, where :webapp:mergeProperties still needs it
   fi
 fi
 
@@ -257,7 +257,7 @@ fi
 # ---------- 4b. @throws docs ----------
 # checkThrowsDocs (config/gradle/doclint-throws.gradle, im-jqz.64/im-jqz.67): a checked exception in a throws clause needs a
 # Javadoc @throws tag. CI runs it in the Checkstyle job; a missing tag fails the task, so it fails the gate. Checkouts of
-# older lines (5.1.1) have no config/gradle/doclint-throws.gradle and no such task: the step is skipped there.
+# older lines (5.2.0) have no config/gradle/doclint-throws.gradle and no such task: the step is skipped there.
 if [ $FAIL = 0 ] && [ "${GATE_SKIP_THROWSDOCS:-0}" != 1 ] && [ -f "$WT/config/gradle/doclint-throws.gradle" ]; then
   for d in "${BUILDS[@]}"; do
     case $d in intermine|bio|bio/sources|bio/postprocess) gradle "$d" checkThrowsDocs || FAIL=1 ;; esac

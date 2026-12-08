@@ -3,7 +3,7 @@
 in the house (Tufte) style, next to the cumulative count of closed beads.
 
 Counts non-merge commits (what the workers wrote) and merge commits (the orchestrator's gated merges)
-separately, by author date, on every repo's integration branch. release/5.1.1-candidate is left out
+separately, by author date, on every repo's integration branch. release/5.2.0-candidate is left out
 because its commits are cherry-picks of maint-2026 commits; the planning repo is left out because its
 commits are status bookkeeping. Writes status/commits-per-hour.svg.
 

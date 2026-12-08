@@ -371,6 +371,8 @@ def build(args):
     prices = load_prices(args.prices)
     now = datetime.now(timezone.utc)
     L = ["# Sprint report", "",
+         "Note (8 Dec 2026): the maintenance release called 5.1.1 in this document is now 5.2.0; "
+         "InterMine 5.1.1 is the security release of 8 December 2026.", "",
          "Generated %s by `scripts/sprint-report.py` (since %s). Regenerate with "
          "`python3 -I scripts/sprint-report.py`. All times UTC." % (now.strftime("%Y-%m-%d %H:%M"), args.since), ""]
     runs = rd["runs"] if rd else None

@@ -1,5 +1,7 @@
 # Release rehearsal im-89g.32 (16 Nov 2026)
 
+Note (8 Dec 2026): the maintenance release called 5.1.1 in this document is now 5.2.0; InterMine 5.1.1 is the security release of 8 December 2026.
+
 Both lines built with `./gradlew centralBundle` in the five builds, signed with a throwaway RSA-3072 key (no passphrase,
 fingerprint A92BB41CF44589A306F47238640A7FEB3153729A, GNUPGHOME /home/agent/taskhomes/im-89g.32/gnupg), JDK 8, no upload.
 Nothing was uploaded; the only network use was Gradle dependency resolution.
