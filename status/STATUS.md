@@ -1,10 +1,10 @@
-# STATUS 2026-12-08 21:00 UTC
+# STATUS 2026-12-08 22:00 UTC
 
-Generated 2026-12-08 21:00 UTC / 2026-12-08 21:00 GMT. Sprint dashboard for the InterMine and BlueGenes maintenance effort.
+Generated 2026-12-08 22:00 UTC / 2026-12-08 22:00 GMT. Sprint dashboard for the InterMine and BlueGenes maintenance effort.
 
 Times are UTC. Agent state: running = unfinished and written to in the last 10 min; stalled = unfinished and silent for 10 min or more; finished = last message ended its turn (no tool call pending).
 
-Subagents: 1 running, 2 stalled, 266 finished.
+Subagents: 0 running, 2 stalled, 267 finished.
 
 ## Beads summary
 
@@ -125,7 +125,7 @@ No open child issues.
 
 | Agent | Model | State | Started | Last | In | Cache | Out |
 |---|---|---|---|---|---|---|---|
-| main session | fable-5-2 | running | 11-24 22:09 | 20:59 | 588 | 37.03M | 188.0k |
+| main session | fable-5-2 | running | 11-24 22:09 | 21:59 | 660 | 42.84M | 207.2k |
 | Read-only survey of the InterMine Java back… | opus-5-5 | finished | 11-15 00:18 | 11-15 00:20 | 42 | 1.05M | 9.0k |
 | Read-only survey of BlueGenes, the ClojureS… | opus-5-5 | finished | 11-15 00:18 | 11-15 00:20 | 22 | 347.5k | 8.3k |
 | Read-only survey of four repos under /Users… | opus-5-5 | finished | 11-15 00:18 | 11-15 00:21 | 26 | 863.6k | 7.5k |
@@ -394,17 +394,17 @@ No open child issues.
 | Embargoed item | fable-5-2 | finished | 20:17 | 20:26 | 58 | 3.40M | 25.5k |
 | Embargoed item | fable-5-2 | finished | 20:28 | 20:31 | 38 | 1.63M | 20.9k |
 | Embargoed item | fable-5-2 | finished | 20:37 | 20:41 | 30 | 1.34M | 28.4k |
-| Embargoed item | fable-5-2 | running | 20:50 | 20:59 | 68 | 4.55M | 30.1k |
+| Embargoed item | fable-5-2 | finished | 20:50 | 21:03 | 96 | 7.54M | 54.1k |
 
-Note: 1473 non-agent .output file(s) skipped (empty or plain-text task output)
+Note: 1474 non-agent .output file(s) skipped (empty or plain-text task output)
 
 ## Totals by model
 
 | Scope | Model | Msgs | In | Cache rd | Cache wr | Out |
 |---|---|---|---|---|---|---|
-| main | fable-5-2 | 232 | 588 | 35.33M | 1.70M | 188.0k |
+| main | fable-5-2 | 256 | 660 | 41.11M | 1.73M | 207.2k |
 | subagents | fable-5-1 | 1 | 4 | 712.4k | 3.9k | 428 |
-| subagents | fable-5-2 | 125 | 262 | 14.09M | 1.74M | 135.2k |
+| subagents | fable-5-2 | 139 | 290 | 17.05M | 1.77M | 159.2k |
 | subagents | haiku-5-5 | 3 | 6 | 3.5k | 19.0k | 1.6k |
 | subagents | opus-4-8 | 222 | 444 | 58.96M | 652.0k | 204.9k |
 | subagents | opus-5-5 | 9244 | 18.8k | 2.00B | 44.67M | 6.71M |
@@ -425,7 +425,7 @@ Tokens are de-duplicated per API message (streamed records share one message id)
 | intermine | 22 ((withheld), (withheld), (withheld)...) | maint/im-9n4.28-protein2ipr-ncbifam | 11-20 05:15 (18d) | - \| [im-9n4.28] protein2ipr: cover NCBIfam … |
 | intermine | 22 ((withheld), (withheld), (withheld)...) | maint/im-9n4.28-update-data-sources-keys | 11-20 05:21 (18d) | - \| [im-9n4.28] update-data-sources: add th… |
 | intermine | 22 ((withheld), (withheld), (withheld)...) | maint/im-9n4.45-converter-licence-stamps | 11-20 05:26 (18d) | - \| [im-9n4.45] interpro-go: DataSet licenc… |
-| intermine | 22 ((withheld), (withheld), (withheld)...) | maint/im-9n4.46-converter-fixes | 11-18 21:43 (19d) | - \| [im-9n4.46] psi: IntAct DataSet licence… |
+| intermine | 22 ((withheld), (withheld), (withheld)...) | maint/im-9n4.46-converter-fixes | 11-18 21:43 (20d) | - \| [im-9n4.46] psi: IntAct DataSet licence… |
 | intermine | 22 ((withheld), (withheld), (withheld)...) | maint/im-9n4.56-rebuild-fixes | 11-20 10:04 (18d) | - \| [im-9n4.54] interpro and go-annotation … |
 | intermine | 22 ((withheld), (withheld), (withheld)...) | maint/im-ee7.1-gradle-6 | 11-15 03:57 (23d) | - \| build: default to Gradle 6.9.4 and veri… |
 | intermine | 22 ((withheld), (withheld), (withheld)...) | maint/im-ee7.2-batch-bio | 11-15 09:32 (23d) | - \| build(bio): fold copyMineProperties int… |
@@ -454,10 +454,10 @@ Tokens are de-duplicated per API message (streamed records share one message id)
 | bluegenes | 4 (im-9n4.61-pubmed-…, im-7os.62-reagent…, im-7os.63-reagent…) | maint/im-89g.5-ci-actions | 11-15 09:55 (23d) | - \| ci: bump GitHub Actions to current majo… |
 | bluegenes | 4 (im-9n4.61-pubmed-…, im-7os.62-reagent…, im-7os.63-reagent…) | maint/im-9n4.44-demo-data | 11-18 19:27 (20d) | - \| [im-9n4.44] nightly: pin rdfc2im to be8… |
 | bluegenes | 4 (im-9n4.61-pubmed-…, im-7os.62-reagent…, im-7os.63-reagent…) | maint/im-9n4.61-pubmed-link-pin | 11-20 18:04 (18d) | - \| [im-9n4.61] im-tables b70e43c: a PubMed… |
-| bluegenes | 4 (im-9n4.61-pubmed-…, im-7os.62-reagent…, im-7os.63-reagent…) | maint/im-rkn.4-baseline | 01-26 21:58 (680d) | - \| dynamic favicon slows down dx |
+| bluegenes | 4 (im-9n4.61-pubmed-…, im-7os.62-reagent…, im-7os.63-reagent…) | maint/im-rkn.4-baseline | 01-26 21:58 (681d) | - \| dynamic favicon slows down dx |
 | imcljs | 1 | maint-2026 | 11-17 18:48 (21d) | ahead 15 vs dev \| Merge maint/im-8dd.11-ci: GitHub Action… |
 | imcljs | 1 | maint/im-7os.3-imcljs-deps-edn | 11-15 02:46 (23d) | - \| deps: bump clj-http 3.10.0 to 3.13.0 [i… |
-| im-tables-3 | 2 (im-9n4.61-pubmed-…) | maint-2026 | 11-23 21:58 (14d) | ahead 51 vs dev \| Merge maint/im-jqz.69-esyn-removal: rem… |
+| im-tables-3 | 2 (im-9n4.61-pubmed-…) | maint-2026 | 11-23 21:58 (15d) | ahead 51 vs dev \| Merge maint/im-jqz.69-esyn-removal: rem… |
 | im-tables-3 | 2 (im-9n4.61-pubmed-…) | maint/im-7os.3-im-tables-deps-edn | 11-15 12:05 (23d) | - \| test: lein kaocha honours IM_TABLES_SER… |
 | im-tables-3 | 2 (im-9n4.61-pubmed-…) | maint/im-9n4.61-pubmed-link | 11-20 17:53 (18d) | - \| [im-9n4.61] A Publication.pubMedId cell… |
 | bluegenes-tool-store | 1 | maint-2026 | 11-17 18:48 (21d) | ahead 22 vs master \| Merge maint/im-8dd.11-ci: GitHub Action… |
