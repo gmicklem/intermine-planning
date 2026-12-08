@@ -312,3 +312,23 @@ default (a mine has to configure it).
   renumbered from 5.1.1 to 5.2.0 (Gos, 19 Nov), because 5.1.1 is now the security release.
 - Still private on purpose: the working notes and the material for mines on lines older than 5.0, while
   those mines finish patching.
+
+## Checkpoint 34, 9 Dec 2026 (after the security releases)
+
+- intermine, gmicklem fork: the two security fixes are merged into `maint-2026` (gated, CI green). The
+  candidate branch is renamed `release/5.2.0-candidate` and carries the fixes, the renumbering to 5.2.0
+  and release notes entries for 5.1.1 and 5.0.9 (gated, CI green).
+- Upgrade guide and release notes corrected on both lines: 5.2.0 is a minor release, not a drop-in
+  update; a mine runs `:webapp:copyWebappContent` once before the first war of a fresh checkout, on
+  Gradle 4.9 as on 6.9.4; `webXml` on the war task is optional (checked by building upstream HumanMine
+  with the 5.2.0 plugin on both Gradles, 8 Dec).
+- Planning repository: the maintenance release is called 5.2.0 throughout; historical records keep
+  their text with a dated note.
+- FlyMine runs InterMine 5.1.1 and HumanMine 5.0.9 (upgraded by Gos on 9 Dec; temporary web server rules
+  removed). Both builds switch off the DWR test pages; the same build lines are proposed upstream as
+  intermine/flymine pull request 12 and intermine/humanmine pull request 13, and are on `master` of
+  the gmicklem forks.
+- Open: CVE ids (requested, not assigned); the Sequence Ontology path fix is on `maint-2026` only, not
+  on the 5.2.0 line (left for now, Gos 8 Dec); private material for lines older than 5.0 stays private
+  until those mines confirm.
+- Nothing is running.
