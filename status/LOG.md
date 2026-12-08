@@ -296,3 +296,19 @@ default (a mine has to configure it).
 - Work since checkpoint 31 was on the embargoed item only; detail is in the private notes.
 - Nothing is running: no workers, no gates, no builds.
 - Next session: continue with the embargoed item from the private notes (ORCHESTRATOR-NOTES.md, last section).
+
+## Checkpoint 33, 8 Dec 2026 ~20:30 UTC (security releases published)
+
+- The item that was under embargo since 19 Nov (bead im-ct0) is public: two security advisories on
+  intermine/intermine, GHSA-qwg8-vp66-4q94 (XML external entities, high; reported by Santosh Kumar
+  Puppala) and GHSA-vmm3-v783-wgpg (missing authorisation checks, critical; found by the maintainers).
+- Releases: InterMine 5.1.1 (= 5.1.0 + the two fixes) and 5.0.9 (= 5.0.8 + the two fixes), both on Maven
+  Central and as GitHub releases (tags intermine-5.1.1, intermine-5.0.9; branches
+  release/5.1.1-security, release/5.0.9-security on intermine/intermine). Both fixes are merged into dev.
+- Gos pressed every publishing button (Central Portal, merges, advisories); the agent pushed the release
+  branches and tags and created the releases, under Gos's one-off permission for this item.
+- CVE ids: requested, not assigned yet.
+- In hand: merge of the same fixes onto maint-2026 (gate running); then the maintenance line is
+  renumbered from 5.1.1 to 5.2.0 (Gos, 19 Nov), because 5.1.1 is now the security release.
+- Still private on purpose: the working notes and the material for mines on lines older than 5.0, while
+  those mines finish patching.
